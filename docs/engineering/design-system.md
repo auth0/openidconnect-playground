@@ -1,5 +1,9 @@
 # Design system and tokens
 
+Per-component measurements, imagery, traceability and change rules: `component-catalog.md`.
+
+> Keep this file in sync: when a token, color, breakpoint, font, component or global override changes, the session asks whether to update it in the same change (`ENTRY_POINT.md`, Docs sync).
+
 > How styling works in this repo today, verified by running the app in Chromium, Firefox and WebKit (study date 2026-11-24). Goal: change UI without breaking a viewport or a browser. Where the repo does not meet a rule, this file says so.
 
 ## Where styling lives
@@ -17,6 +21,8 @@ Known problems in the layers (do not copy them, and do not fix them inside an un
 
 - About 22 distinct hard-coded hex values (29 uses) in `src/features/**/*.module.scss`; several duplicate a token (`#3f59e4` is `--sky`, `#4016a0` is `--eggplant`, `#191919` is `--charcoal2`). Existing hex is legacy.
 - `.ace_*` colors in `globals.scss` are hard-coded hex.
+- The shared default button uses `--sky` plus an SCSS foreground, not the semantic `--color_bg_button_primary` pair.
+- The hero title scale is not monotonic: 32 px below 768, 40 px from 768, 32 px from 992, 56 px from 1200.
 - `--color_bg_scrollbar` is used for the react-select scrollbar thumb but is never defined.
 - The `$color_*` SCSS variables inside `body[data-theme="light"] { }` in `_variables.scss` have no effect.
 - `globals.scss` has `collapse: var(--color_fg_default)` on `body`; the property is invalid and ignored, so `body` has no `color` of its own.
@@ -47,7 +53,7 @@ Known problems in the layers (do not copy them, and do not fix them inside an un
 - The other declared values (360, 376, 380, 400, 430, 478, 540, 640, 720, 740, 760, 820) are unused. Do not use them without asking.
 - `$page-min-width` is `360px` but the layout has no horizontal overflow at 320 px on any route in any engine today.
 - Header: the desktop header shows from 768 px and the mobile header (burger menu) below it.
-- Grid (`@mixin InnerContentGrid` in `_mixins.scss`): 6 columns below 768 px, 12 from 768 px; outer margin 16 px below 768, 32 px from 768, 64 px from 1200; gutter 16 px, 32 px from 1400; content max width 1312 px (extended grid 1536 px). Prefer the mixins `InnerContentGrid`, `InnerContentFlex` and `ExtendedGrid` over new width logic.
+- Grid (`@mixin InnerContentGrid` in `_mixins.scss`): 6 columns below 768 px, 12 from 768 px; outer margin 16 px below 768, 32 px from 768, 64 px from 1200; gutter 16 px, 32 px from 1400; content max width 1312 px (extended grid 1536 px). Prefer the mixins `InnerContentGrid`, `InnerContentFlex` and `ExtendedGrid` over new width logic. They are not universal: the header, footer and toolbar use their own rails (160 px at wide desktop), and at 1536 px the capped 1312 px grid leaves a 112 px rail, not 64.
 
 ## Component inventory
 

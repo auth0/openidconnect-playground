@@ -47,7 +47,7 @@ Local runs use dummy values set inline, never real secrets (names only, in `.env
 | Write a requirement (user story, INVEST) | `docs/specs/requirements-guide.md`, `docs/specs/_template/spec.md` |
 | Any code change | `docs/engineering/constitution.md`, `docs/engineering/principles.md` |
 | Layout, folders, data flow, environments | `docs/engineering/architecture.md` |
-| Visual change, new component | `docs/engineering/design-system.md`, `docs/engineering/browser-and-viewport-matrix.md`, `docs/engineering/assets.md` |
+| Visual change, new component | `docs/engineering/design-system.md`, `docs/engineering/component-catalog.md`, `docs/engineering/browser-and-viewport-matrix.md`, `docs/engineering/assets.md` |
 | Before a PR, the PR description | `docs/engineering/quality-gates.md`, `.agents/skills/pr-description/` |
 | API routes, cookies, analytics, dependencies | `docs/engineering/security.md` |
 | How to work with an agent | `docs/engineering/ai-workflow.md` |

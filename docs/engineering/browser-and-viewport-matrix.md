@@ -52,7 +52,10 @@ Minimum set for a small UI change: 320, 375, 767, 768, 1280 and 1536, in both th
 - Failures and risks:
   - Mobile menu: its container has no background and relies on `backdrop-filter`; in Playwright's WebKit the page text shows through the menu items.
   - Configuration modal at 375 px: page text is visible behind the translucent form.
-  - Step 1 code block text is cut off at 320 px.
+  - Step 1 code block at 320 px: the page does not overflow, but the code scrolls inside its panel (270 px visible, 485 px of content), so long lines are clipped until scrolled.
+  - Mobile scroll lock survives the desktop handoff: open the menu at 767 px, resize to 768 px, and the body stays locked (`.mobile-scroll-lock`, which also sets `margin-right: 20rem`).
+  - Open mobile menu: Tab leaves the panel, Escape does not close it, and links and the toggle show no focus ring. The burger is 20x24 px, below the 24x24 minimum.
+  - Contrast below AA: light footer copyright `#ababab` on white is 2.30:1; dark code line numbers `#686868` on `#181819` are 3.18:1.
   - Keyboard focus: only footer links and "Your Privacy Choices" show a focus style; header links, the theme toggle and the main buttons show none. Playwright's WebKit showed none at all.
   - react-select scrollbar: uses an undefined token and only `::-webkit-scrollbar`, so Firefox ignores it.
   - `/images/sm-share.png` returns 404.
