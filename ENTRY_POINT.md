@@ -1,6 +1,15 @@
 # ENTRY_POINT.md
 
-Interactive session. Load nothing yet. Ask me each question below as numbered options (use `AskUserQuestion` when available), one question at a time, and wait for my pick. Load only the files my answers point to.
+Interactive session. **Your first reply asks Q1 and nothing else.** Do not read the repo, plan, or start work before I answer, even if my first message already describes the task: confirm it through the questions below.
+
+How to ask: one question at a time, as numbered options with `AskUserQuestion`. If that tool is unavailable, print the numbered options as text, **end your turn**, and wait for my reply. Never answer your own question. Load only the files my answers point to.
+
+Where things are: skills `.agents/skills/<name>/SKILL.md`, roles `.agents/agents/<name>.md`, commands `.agents/commands/<name>.md`. If a skill or command is not registered (`.claude/` links missing), read the file directly and tell me once how to link it (`docs/README.md`).
+
+## Preflight (before Q1, silently)
+
+1. `git branch --show-current`: if it is `master`, `production` or `development`, stop and ask me to create a feature branch. If it is the docs branch `chore/add-ai-engineering-docs` and the task is not about the docs, ask me for a new branch.
+2. `git status --short`: if the tree is dirty, tell me and ask whether to continue.
 
 ## Q1. What do you want? (pick one)
 
@@ -10,7 +19,7 @@ Interactive session. Load nothing yet. Ask me each question below as numbered op
 | 2 | Fix a bug or tweak one component | Q2, then phases 1+2 together, 4 to 10; bug: failing test first |
 | 3 | Change a typo, copy or link | Goal and done check in two lines, then phases 4, 5, 6, 9, 10 |
 | 4 | Redesign or re-theme | Load skill `redesign-microsite`; Q2; phases 1 to 10 plus an ADR (`add-adr`) |
-| 5 | Upgrade a dependency or Node, or run a health check | Load skill `maintenance-audit`; ask-first zone: stop and ask |
+| 5 | Upgrade a dependency or Node, remove legacy or unused code, or run a health check | Load skill `maintenance-audit`; ask-first zones (dependencies, legacy files): stop and ask |
 | 6 | Handle a CI failure | I paste the raw log; `/ci-failure`; Vercel install error: `fix-vercel-npm-e401`; Semgrep or Copilot findings: `fix-semgrep-findings` |
 | 7 | Handle PR review comments | Load skill `address-pr-review` |
 | 8 | QA or review a change that already exists | Phase 5 or 7: `/qa-plan`, `/codebase-qa`, `/review-diff` |
@@ -65,6 +74,7 @@ Do not skip the question when the change is "only" a design tweak, such as the t
 
 ## Rules
 
+- Stop means end your turn. Never continue to the next phase, question or edit in the same reply as a gate or a question.
 - Unknowns: mark `[NEEDS CLARIFICATION]` and ask one question, as options when possible.
 - Plan, design, tasks and the checklist stay in the chat and the PR description. Nothing per-change is committed.
 - Follow `CLAUDE.md`. Local runs use dummy env values (`AGENTS.md`); never production secrets or services.

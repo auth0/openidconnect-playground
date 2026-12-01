@@ -21,7 +21,7 @@ ln -s ../.agents/skills .claude/skills
 ln -s ../.agents/agents .claude/agents
 ```
 
-If `.claude/commands`, `.claude/skills` or `.claude/agents` already exist, copy or merge by hand instead of replacing them. Never overwrite `.claude/.mcp.json`.
+If `.claude/commands`, `.claude/skills` or `.claude/agents` already exist, copy or merge by hand instead of replacing them. Never overwrite `.claude/.mcp.json`. **Required:** without these links Claude Code does not register the skills, roles or `/qa-plan`-style commands. Check with `ls -la .claude` (you should see `commands`, `skills` and `agents`).
 
 1. Check: start a session and run `/qa-plan test`. Open `.agents/skills/` and confirm `new-spec`, `add-adr`, `redesign-microsite`, `maintenance-audit`, `pr-description`, `fix-vercel-npm-e401`, `fix-semgrep-findings`, `address-pr-review` and `local-browser-verify` are present.
 2. In Claude Code, check that the personal helper `~/.claude/tools/local-browser.mjs` exists (it is not part of the repo) and that `node ~/.claude/tools/local-browser.mjs http://localhost:3000/ text` works against the running app. Folders that start with a dot are hidden in Finder (Cmd+Shift+. shows them).
