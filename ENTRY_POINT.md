@@ -19,11 +19,12 @@ Where things are: skills `.agents/skills/<name>/SKILL.md`, roles `.agents/agents
 | 2 | Fix a bug or tweak one component | Q2, then phases 1+2 together, 4 to 10; bug: failing test first |
 | 3 | Change a typo, copy or link | Goal and done check in two lines, then phases 4, 5, 6, 9, 10 |
 | 4 | Redesign or re-theme | Load skill `redesign-microsite`; Q2; phases 1 to 10 plus an ADR (`add-adr`) |
-| 5 | Upgrade a dependency or Node, remove legacy or unused code, or run a health check | Load skill `maintenance-audit`; ask-first zones (dependencies, legacy files): stop and ask |
-| 6 | Handle a CI failure | I paste the raw log; `/ci-failure`; Vercel install error: `fix-vercel-npm-e401`; Semgrep or Copilot findings: `fix-semgrep-findings` |
-| 7 | Handle PR review comments | Load skill `address-pr-review` |
-| 8 | QA or review a change that already exists | Phase 5 or 7: `/qa-plan`, `/codebase-qa`, `/review-diff` |
-| 9 | Resume a session | I give the ticket or issue link, the PR link and the last plan; continue at the first gate not passed |
+| 5 | Remove legacy or unused code | Q2, then phases 1 to 10 for **this one change**. No audit: in phase 2 prove each file is unused (imports, `next.config`, `tsconfig`, ESLint, workflows, `vercel.json`, README, docs) and list the files. Legacy files and dependencies are ask-first zones; dependencies are a separate change |
+| 6 | Upgrade a dependency or Node, or run a health check (audit) | Load skill `maintenance-audit`; ask-first zones: stop and ask |
+| 7 | Handle a CI failure | I paste the raw log; `/ci-failure`; Vercel install error: `fix-vercel-npm-e401`; Semgrep or Copilot findings: `fix-semgrep-findings` |
+| 8 | Handle PR review comments | Load skill `address-pr-review` |
+| 9 | QA or review a change that already exists | Phase 5 or 7: `/qa-plan`, `/codebase-qa`, `/review-diff` |
+| 10 | Resume a session | I give the ticket or issue link, the PR link and the last plan; continue at the first gate not passed |
 
 ## Q2. Requirement and scope
 
@@ -74,6 +75,9 @@ Do not skip the question when the change is "only" a design tweak, such as the t
 
 ## Rules
 
+- **One change per session.** If phase 1 produces several issues, ask me which one this session covers and wait. The others are follow-ups. Never pick one for me, and never reorder them by yourself.
+- A gate phrase never answers an open question. If I approved but left a question unanswered, ask it again and stay in the same phase.
+- If the plan ends in "do nothing", ask me before closing the session.
 - Stop means end your turn. Never continue to the next phase, question or edit in the same reply as a gate or a question.
 - Unknowns: mark `[NEEDS CLARIFICATION]` and ask one question, as options when possible.
 - Plan, design, tasks and the checklist stay in the chat and the PR description. Nothing per-change is committed.
