@@ -8,7 +8,7 @@
 
 | Gate | Command | Threshold | Enforced in CI? |
 | --- | --- | --- | --- |
-| Lint | `npm run lint` | no new errors or warnings in files you touch. Baseline on 2026-11-25: exit 1, 52 errors and 876 warnings; 50 errors are in legacy files (`public/bundle.js`, `src/*.js`) and 2 in app code (`shell.component.tsx`, `mobile-header.component.tsx`) | No |
+| Lint | `npm run lint` | no new errors or warnings in files you touch. Baseline on 2026-12-02, after removing the legacy files: exit 1, 2 errors and 8 warnings; the 2 errors are in app code (`shell.component.tsx`, `mobile-header.component.tsx`) | No |
 | Types | `npx tsc --noEmit` (no script exists) | 0 errors, `strict` (passes today) | No |
 | Unit tests | `npm run test:run` (Vitest, `tests/`) | pass (69 tests in 12 files today); new logic covered; bug fixes include a regression test | Yes (`npx vitest run`) |
 | E2E | `NODE_OPTIONS="--no-experimental-strip-types" npm run test:e2e` | pass on Chromium and Firefox | Yes (`npx playwright test`) |

@@ -98,7 +98,7 @@ If a change touches one of these zones, say which one and why, and wait for my a
 - **Design foundations:** token names and values in `globals.scss` and `_variables.scss`, and the global `.react-select-*` overrides.
 - **Brand and assets:** Aeonik font files in `src/libs/theme/fonts/`, Auth0, Okta and OpenID logos and artwork in `public/images/`.
 - **Metadata:** `app/layout.tsx` metadata, site-verification and social ids.
-- **Legacy and generated files:** `public/bundle.js`, `public/bundle.js.LICENSE.txt`, `public/cookie-consent.js`, `src/app.js`, `src/components/*.js`, `src/utils.js`, `src/styles.styl`, `.next/`.
+- **Legacy and generated files:** `public/cookie-consent.js`, `.next/`.
 - **Repo policy:** `.gitignore`, `.eslintignore`, `eslint.config.mjs`, `tsconfig.json`.
 - **Tests:** existing tests, their mocks, `playwright.config.ts`, `vitest.config.ts`. Fix the code, not the test, unless I say the test is wrong.
 - **Local agent files:** `.claude/` and `.vscode/` are git-ignored on purpose and may hold local MCP config. Never read or overwrite them.
@@ -120,7 +120,7 @@ Full matrix and how to run it: `docs/engineering/browser-and-viewport-matrix.md`
 
 ## Parts that must not change
 
-- Generated output (`.next/`, `public/bundle.js`): never hand-edit; change the source and rebuild.
+- Generated output (`.next/`): never hand-edit; change the source and rebuild.
 - Token names (`--color_*`): do not rename them or invent a parallel scheme.
 - The theme is rendered on the server from the `preferred_theme` cookie (default `light`); do not move it to the client without an ADR.
 - The analytics order (OneTrust, Adobe Tags, GTM) and the rule that each tag is skipped when its env var is empty, so the app runs locally with no tags.

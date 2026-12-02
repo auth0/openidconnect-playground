@@ -12,7 +12,7 @@ This repo uses the `nextjs-app` profile: Next.js (App Router), React and TypeScr
 2. **Feature folders:** `src/features/<feature>/{components,services,models,actions}`; shared theme code in `src/libs/theme/`.
 3. **Boundaries:** UI -> services -> pure functions. IO (network, storage, env, cookies) only at edges, such as `app/api/**` handlers and server actions.
 4. **One pipeline.** Extend the existing Next build and Vercel deploy rather than adding a second.
-5. **Generated output** (`.next/`) is git-ignored and never hand-edited. `public/bundle.js` is committed legacy output: ask first.
+5. **Generated output** (`.next/`) is git-ignored and never hand-edited.
 
 ## Layout of this repo
 
@@ -22,7 +22,7 @@ src/features/<f>/    components, services, models, actions
 src/libs/theme/      fonts, globals.scss, _variables.scss, _mixins.scss
 tests/               unit tests (Vitest, node environment)
 e2e/                 Playwright (Chromium, Firefox)
-public/              images, legacy bundle.js, cookie-consent.js
+public/              images, cookie-consent.js
 scripts/             oidc-install.mjs (Vercel install)
 docs/ .agents/ AGENTS.md CLAUDE.md ENTRY_POINT.md
 ```
@@ -76,4 +76,4 @@ sequenceDiagram
 | Local | `npm run dev`, or `npm run build` then `npm start` | http://localhost:3000 |
 
   Unit and E2E tests run on pull requests to `master` and `ui-redesign` (`tests.yaml`). Lint, type check and build are not run in CI. Vercel installs dependencies through `scripts/oidc-install.mjs`.
-- **Committed generated and legacy files:** `public/bundle.js` and `public/bundle.js.LICENSE.txt` (an old webpack bundle), `src/app.js`, `src/components/*.js`, `src/utils.js`, `src/styles.styl` (an old app) and `public/cookie-consent.js`. Nothing in the TypeScript app imports them. Do not edit or delete them without asking.
+- **Committed legacy file:** `public/cookie-consent.js`. Do not edit or delete it without asking. The old webpack bundle and the old app (`public/bundle.js`, `src/app.js`, `src/components/*.js`, `src/utils.js`, `src/styles.styl`) were removed.
