@@ -5,7 +5,7 @@ description: Fix security findings from a Semgrep report that fails CI, whether 
 
 # Fix Semgrep findings
 
-> **To confirm:** Semgrep does not appear in this repo's workflow files. The human says it runs in GitHub CI and that the report is only available as screenshots after it completes. There is no local Semgrep command to run here. Until the human confirms where it runs and how the report is shared, treat this skill as generic.
+> **Where it runs:** Semgrep is not in this repo's workflow files. It runs as the GitHub check `semgrep-cloud-platform/scan` on every PR (seen on PRs #153 and #154), and its report is only available on GitHub after it completes. There is no local Semgrep command to run here.
 
 A passing Semgrep report is part of the done check, together with lint, types, tests and build. A change is not done while it fails.
 

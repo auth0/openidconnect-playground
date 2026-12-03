@@ -21,10 +21,11 @@ Where things are: skills `.agents/skills/<name>/SKILL.md`, roles `.agents/agents
 | 4 | Redesign or re-theme | Load skill `redesign-microsite`; Q2; phases 1 to 10 plus an ADR (`add-adr`) |
 | 5 | Remove legacy or unused code | Q2, then phases 1 to 10 for **this one change**. No audit: in phase 2 prove each file is unused (imports, `next.config`, `tsconfig`, ESLint, workflows, `vercel.json`, README, docs) and list the files. Legacy files and dependencies are ask-first zones; dependencies are a separate change |
 | 6 | Upgrade a dependency or Node, or run a health check (audit) | Load skill `maintenance-audit`; ask-first zones: stop and ask |
-| 7 | Handle a CI failure | I paste the raw log; `/ci-failure`; Vercel install error: `fix-vercel-npm-e401`; Semgrep or Copilot findings: `fix-semgrep-findings` |
-| 8 | Handle PR review comments | Load skill `address-pr-review` |
-| 9 | QA or review a change that already exists | Phase 5 or 7: `/qa-plan`, `/codebase-qa`, `/review-diff` |
-| 10 | Resume a session | I give the ticket or issue link, the PR link and the last plan; continue at the first gate not passed |
+| 7 | Triage dependency PRs (Dependabot) | Read-only `gh`: `pr list`, `pr view`, `pr diff`, `pr checks`, `run view`. Per PR: package, version jump (flag majors), files changed, overlap with other PRs bumping the same packages, whether the app uses the package (`npm ls`, imports), lockfile `resolved` URLs still `registry.npmjs.org`, age of the CI result. `test` is the meaningful check: `Deploy-Preview` fails on every Dependabot PR because the Vercel token secret is not available to Dependabot, so it is noise. Output a table: merge, don't merge or close, with evidence. Never merge, close, approve or comment; `package.json` and the lockfile are ask-first, so I act |
+| 8 | Handle a CI failure | I paste the raw log; `/ci-failure`; Vercel install error: `fix-vercel-npm-e401`; Semgrep or Copilot findings: `fix-semgrep-findings` |
+| 9 | Handle PR review comments | Load skill `address-pr-review` |
+| 10 | QA or review a change that already exists | Phase 5 or 7: `/qa-plan`, `/codebase-qa`, `/review-diff` |
+| 11 | Resume a session | I give the ticket or issue link, the PR link and the last plan; continue at the first gate not passed |
 
 ## Q2. Requirement and scope
 
