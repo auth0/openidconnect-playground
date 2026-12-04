@@ -49,7 +49,7 @@ One at a time. Start every reply with `Phase N/10 · <name> · waiting for: <wha
 | 4 | Implementation | role `implementer`, `principles.md`, skill `local-browser-verify` | Code; run lint, `npx tsc --noEmit`, `npm run test:run`, `npm run build`; browser check; show output; then the **docs sync** check below | "implementation approved" |
 | 5 | QA | `quality-gates.md`, matrix (UI), `/qa-plan` | Evidence; findings split into caused by this change vs pre-existing; a `/review-diff` prompt with the plan inside | "QA passed" |
 | 6 | CI | skill `pr-description`, commit gate | Staged files, suggested message, PR description | "CI is green" |
-| 7 | Copilot review | `/qa-plan`, `/codebase-qa`, skill `address-pr-review` | The two Copilot prompts, then the PR comments weighed | "Copilot review done" |
+| 7 | Copilot review | `/qa-plan`, `/codebase-qa`, skill `address-pr-review` | The two Copilot prompts, then the PR comments weighed. The GitHub code review is optional: if I have no Copilot access on GitHub, I say so and you skip it | "Copilot review done" |
 | 8 | Final commit | commit gate | Staged fixes and a message (skip if none) | "committed and pushed" |
 | 9 | Final check | none | Checklist: phases, follow-ups, decisions, docs sync | "everything looks good" |
 | 10 | Close | none | Summary, evidence, follow-ups; then stop | I close |
