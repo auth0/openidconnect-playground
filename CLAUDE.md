@@ -45,6 +45,7 @@
 ## QA
 
 - When I ask for a codebase QA prompt, use `/codebase-qa`: it writes a prompt for Copilot Chat in VS Code that checks what the change touches, runs the gates, checks the change against the plan and the project rules, and separates findings caused by this change from pre-existing ones, without editing code.
+- Every Copilot QA prompt (`/qa-plan`, `/codebase-qa`) must open with a block that orders Copilot to run the QA now, never to write a prompt or plan, and, for browser QA, to use only the VS Code integrated browser (no terminal, headless or background browser) and name the tool in the first report line. Do not shorten that block.
 - When I ask for a QA prompt, use `/qa-plan`. It writes a prompt for Copilot Chat in VS Code (its integrated browser): run the app locally using the project's production-like setup when it has one (production build and configuration on localhost, like a staging environment), click through all the functionality, check every route and the viewports from `docs/engineering/browser-and-viewport-matrix.md`, and report findings caused by this change separately from pre-existing ones so those can be followed up later.
 - Production-like never means production resources. Never use production secrets or connect to production environments (databases, APIs, third-party services, analytics) when running or testing locally. If the configuration or secrets currently available are not production-like and non-production, ask me before running anything. Never read, print or guess secret values.
 

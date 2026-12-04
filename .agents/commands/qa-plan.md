@@ -1,4 +1,10 @@
 Write a QA checklist for the change described below, as steps a browser agent can follow. It will be pasted into Copilot Chat in VS Code, which can run the project locally and drive its integrated browser.
+The prompt you write must open with this block, word for word, before the setup and steps:
+
+> **Run this QA now, in this chat. Do not write, rewrite or improve a QA prompt or plan; the checklist below is the work, so execute it step by step and report results.**
+> **Browser: use only the VS Code integrated browser (its browser tools, the "Open Integrated Browser" feature). Do not use the terminal, a background or headless browser, Playwright, Puppeteer, Selenium, `curl` or any script to drive pages. Start by listing the browser tools you have. If none exist, stop and say so; do not substitute another browser. The first line of your report must say which tool you used.**
+> **The terminal is only for starting and stopping the app. Stop every server you started when done.**
+
 For each step: the page, the action, and the expected result.
 Cover the done check from the plan first, then nearby pages that could break.
 
