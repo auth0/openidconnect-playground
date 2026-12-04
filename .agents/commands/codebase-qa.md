@@ -1,4 +1,8 @@
 Write a codebase QA prompt for the change described below. It will be pasted into Copilot Chat in VS Code, which can read the whole workspace and use the terminal.
+The prompt you write must open with this block, word for word:
+
+> **Run this QA now, in this chat. Do not write or improve a QA prompt or plan; perform the checks below and report the results. Use the terminal for the commands and report their real output. If you cannot run something, say which check was skipped and why; never replace a check with a description of it.**
+
 The prompt must ask Copilot to:
 1. Find everything the change touches or depends on: callers and consumers of the changed code, shared components, routes, types, config and tests.
 2. Check that nothing there broke. Run `npm run lint`, `npx tsc --noEmit`, `npm run test:run` and `npm run build` (dummy env values from `AGENTS.md`) if the terminal is available and report the real output. For UI changes, also check the change against `docs/engineering/browser-and-viewport-matrix.md`. Look for places that should have changed but did not (call sites, outdated tests, types, docs).
