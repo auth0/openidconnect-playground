@@ -1,6 +1,6 @@
 # Writing requirements (EARS + Given/When/Then)
 
-Requirements are written from the template in `docs/specs/_template/spec.md`, as a user story with an INVEST check. They live in the Jira ticket or in a GitHub issue, not in the repo. Write them so an agent can implement and a test can verify them.
+Requirements are written from the template in `docs/specs/_template/spec.md`, as a user story with an INVEST check. They live in the Jira ticket or in a GitHub issue, not in the repo. A GitHub issue follows `docs/specs/_template/github-issue.md`. Write them so an agent can implement and a test can verify them.
 
 ## User story and INVEST
 

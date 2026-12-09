@@ -25,7 +25,7 @@ Local runs use dummy values set inline, never real secrets (names only, in `.env
 `CLIENT_ID=dummy CLIENT_SECRET=dummy JWT_SECRET=dummy REDIRECT_URI=http://localhost:3000/api/callback NEXT_PUBLIC_ONETRUST_DOMAIN_ID= NEXT_PUBLIC_ADOBE_ANALYTICS_URL= NEXT_PUBLIC_GTM_ID= npm run dev`
 (Next does not let `.env` override variables already set; the empty `NEXT_PUBLIC_*` keep analytics tags off.)
 
-"Done" means: no new lint errors (today `npm run lint` exits 1 with 52 pre-existing errors, 50 of them in legacy files), `tsc`, unit tests and build pass locally, **and** the done check from the plan passes with the QA output shown (browser check per `docs/engineering/browser-and-viewport-matrix.md` for UI changes). CI enforces only unit tests and E2E today (`docs/engineering/quality-gates.md`), so the other gates are on you. Never report a task complete without running them.
+"Done" means: no new lint errors (today `npm run lint` exits 1 with 2 pre-existing errors, in `shell.component.tsx` and `mobile-header.component.tsx`), `tsc`, unit tests and build pass locally, **and** the done check from the plan passes with the QA output shown (browser check per `docs/engineering/browser-and-viewport-matrix.md` for UI changes). CI enforces only unit tests and E2E today (`docs/engineering/quality-gates.md`), so the other gates are on you. Never report a task complete without running them.
 
 ## Golden rules (summary; full text: docs/engineering/constitution.md)
 
@@ -68,6 +68,6 @@ Local runs use dummy values set inline, never real secrets (names only, in `.env
 - **Analytics order:** OneTrust, then Adobe Tags, then Google Tag Manager, in `<head>` of `app/layout.tsx`; each is skipped when its `NEXT_PUBLIC_*` variable is empty. Do not reorder.
 - **Env variable names:** `CLIENT_ID`, `CLIENT_SECRET`, `JWT_SECRET`, `REDIRECT_URI`, `NEXT_PUBLIC_ONETRUST_DOMAIN_ID`, `NEXT_PUBLIC_ADOBE_ANALYTICS_URL`, `NEXT_PUBLIC_GTM_ID`. Set per environment in Vercel. Never read `.env*`.
 - **Install on Vercel:** `vercel.json` runs `scripts/oidc-install.mjs` (Vercel OIDC to JFrog). Do not change it; see `fix-vercel-npm-e401`.
-- **Legacy, not imported by the TypeScript app:** `public/bundle.js`, `src/app.js`, `src/components/*.js`, `src/utils.js`, `src/styles.styl`, and `public/cookie-consent.js`. Do not edit or delete without asking.
+- **Legacy, not imported by the TypeScript app:** `public/cookie-consent.js`. Do not edit or delete without asking.
 - **Next-generated block:** `next dev` may write its own agent-rules block into `AGENTS.md`. Never commit that block.
-- **Known gaps** (not enforced today): no lint, type check or build in CI, and lint already fails on legacy files (`.eslintignore` is not read by the flat config); no CSP or security headers configured; no WebKit in E2E; `public/images/sm-share.png` (referenced by metadata) is missing. See `docs/engineering/quality-gates.md`.
+- **Known gaps** (not enforced today): no lint, type check or build in CI, and lint already fails on 2 errors in app code (`.eslintignore` is not read by the flat config); no CSP or security headers configured; no WebKit in E2E; `public/images/sm-share.png` (referenced by metadata) is missing. See `docs/engineering/quality-gates.md`.

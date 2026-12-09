@@ -26,7 +26,7 @@ If `.claude/commands`, `.claude/skills` or `.claude/agents` already exist, copy 
 1. Check: start a session and run `/qa-plan test`. Open `.agents/skills/` and confirm `new-spec`, `add-adr`, `redesign-microsite`, `maintenance-audit`, `pr-description`, `fix-vercel-npm-e401`, `fix-semgrep-findings`, `address-pr-review` and `local-browser-verify` are present.
 2. In Claude Code, check that the personal helper `~/.claude/tools/local-browser.mjs` exists (it is not part of the repo) and that `node ~/.claude/tools/local-browser.mjs http://localhost:3000/ text` works against the running app. Folders that start with a dot are hidden in Finder (Cmd+Shift+. shows them).
 3. Try it: start a session with **"Use ENTRY_POINT.md"** and a small requirement, and check that the agent asks about a Jira ticket, drafts the requirement as a user story in the chat (no files created), and stops at the first gate.
-4. `docs/specs/`, `docs/decisions/` and `docs/engineering/` are the project's records. The three ADRs in `docs/decisions/` are `proposed` until the owner (Auth0 DevRel team) approves them.
+4. `docs/specs/` holds the requirement template, `docs/decisions/` the (currently empty) log of hard-to-reverse decisions, and `docs/engineering/` the project's engineering docs.
 5. `engineering/quality-gates.md` says which gates CI enforces (only unit and E2E tests today) and which are run locally.
 
 ## Authority order (when documents disagree)
