@@ -52,14 +52,14 @@ Known problems in the layers (do not copy them, and do not fix them inside an un
 - All are `only screen and (min-width: ...)`, so styles are mobile-first. There is one raw `@media (max-width: 420px)` in `site-brand.module.scss`.
 - The other declared values (360, 376, 380, 400, 430, 478, 540, 640, 720, 740, 760, 820) are unused. Do not use them without asking.
 - `$page-min-width` is `360px` but the layout has no horizontal overflow at 320 px on any route in any engine today.
-- Header: the desktop header shows from 768 px and the mobile header (burger menu) below it.
+- Header: the desktop header shows from 768 px and the mobile header (burger menu) below it. The theme switcher is a round button below 992 px (`$breakpoint-dimension-md`) and the sliding toggle from 992 px.
 - Grid (`@mixin InnerContentGrid` in `_mixins.scss`): 6 columns below 768 px, 12 from 768 px; outer margin 16 px below 768, 32 px from 768, 64 px from 1200; gutter 16 px, 32 px from 1400; content max width 1312 px (extended grid 1536 px). Prefer the mixins `InnerContentGrid`, `InnerContentFlex` and `ExtendedGrid` over new width logic. They are not universal: the header, footer and toolbar use their own rails (160 px at wide desktop), and at 1536 px the capped 1312 px grid leaves a 112 px rail, not 64.
 
 ## Component inventory
 
 Each lives in `src/features/<feature>/components/<name>/` with its own SCSS module.
 
-- Page chrome: `header`, `mobile-header` (fixed, burger menu, locks body scroll), `footer`, `site-brand`, `theme-switcher`, `shell` (the `<body>`).
+- Page chrome: `header`, `mobile-header` (floating bar, burger menu, locks body scroll while open), `footer`, `site-brand`, `theme-switcher`, `shell` (the `<body>`).
 - Content: `hero-jumbotron`, `introduction-content`, `auth0-banner`, `handbook-banner`, `not-found`, `button` (variants, including a gradient one), `debugger-picker` (react-select).
 - Debugger: `debugger-steps` with `step-one` to `step-four`, `debugger-toolbar`, `configuration-modal`, `codeblock`.
 - Privacy: `cookie-consent-modal` (only renders when OneTrust is configured; not testable without it).
@@ -67,7 +67,7 @@ Each lives in `src/features/<feature>/components/<name>/` with its own SCSS modu
 ## Global overrides and their cost
 
 - `globals.scss` styles react-select by class (`.react-select-*`, `.react-select__*`) with about 45 `!important`; `debugger-toolbar.module.scss` has 6 more. A change to a token, a class or the react-select version can break the picker silently. Check the debugger picker and the configuration modal in both themes after touching them.
-- `:focus-visible { outline: none }` and `* { outline: none }` remove the default focus ring. Today only the footer links and the "Your Privacy Choices" button show a visible focus style; header links, the theme toggle and the main buttons do not.
+- `:focus-visible { outline: none }` and `* { outline: none }` remove the default focus ring. Today the footer links, the "Your Privacy Choices" button, the mobile menu controls and the theme switcher draw their own `:focus-visible` ring (`--color_border_focus`); desktop header links and the main buttons do not.
 - `body` sets `overflow-y: scroll`, `-webkit-overflow-scrolling: touch`, and `html` sets `scrollbar-gutter: stable`. `.mobile-scroll-lock` (added to `<body>` when the mobile menu opens) sets `overflow: hidden; margin-right: 20rem`; do not copy that pattern.
 
 ## Typography
@@ -82,7 +82,7 @@ Each rule is backed by what was observed, or marked **proposed** (standard compa
 1. Use `--color_*` for color. Define a new token in both theme blocks. Never reference a custom property that is not defined.
 2. Use the six breakpoint variables above. Check each change at the width just below and at the boundary (767 and 768 at minimum).
 3. Keep 320 px free of horizontal overflow on `/`, `/introduction`, the 404 page and the debugger steps.
-4. Do not rely on `backdrop-filter` for readability. The mobile menu container has no background of its own, so in Playwright's WebKit its text overlaps the page behind it. Give overlays a background that is readable without the blur. Keep the unprefixed property in source; the production build adds `-webkit-backdrop-filter` (10 of each in the built CSS).
+4. Do not rely on `backdrop-filter` for readability. The mobile bar and menu card use a solid `--color_bg_layer`, so they stay readable without it. Give overlays a background that is readable without the blur. Keep the unprefixed property in source; the production build adds `-webkit-backdrop-filter` (8 of each in the source, after the mobile menu redesign removed two).
 5. **Proposed:** use `100dvh` with a `100vh` fallback for full-height layouts. The 404 page uses `calc(100vh - ...)`, and the footer image has `sizes="100vh"`. The iOS dynamic toolbar behavior was not tested.
 6. **Proposed:** every interactive element gets an explicit `:focus-visible` style with visible contrast; do not remove outlines.
 7. **Proposed:** wrap new animations and transitions in `prefers-reduced-motion`.

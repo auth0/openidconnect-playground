@@ -12,7 +12,7 @@
 | Debugger step 2, 3, 4 | Needs mocks: route `api/auth_data` (with a `code`), `api/code_to_token` and `api/validate`, as `e2e/debugger.spec.ts` does |
 | Configuration modal | Open "Configuration" on `/` |
 | Mobile menu | Below 768 px, the burger button ("Open menu") |
-| Theme switcher | The "Toggle Theme" checkbox (desktop header, or inside the mobile menu) |
+| Theme switcher | The "Toggle Theme" checkbox: a round button below 992 px (in the mobile bar, or the desktop header from 768 to 991 px), the sliding toggle from 992 px |
 | Cookie-consent modal | Only renders when `NEXT_PUBLIC_ONETRUST_DOMAIN_ID` is set and OneTrust loads, so it is not testable with dummy values. Check it by hand on a preview deploy |
 
 ## Themes
@@ -50,22 +50,23 @@ Minimum set for a small UI change: 320, 375, 767, 768, 1280 and 1536, in both th
 - Debugger steps 2 to 4 render without overflow at 320, 375 and 1280 in all three engines.
 - Theme cookie persists across reload on `http://localhost` in all three engines (Playwright WebKit treats localhost as secure).
 - Failures and risks:
-  - Mobile menu: its container has no background and relies on `backdrop-filter`; in Playwright's WebKit the page text shows through the menu items.
   - Configuration modal at 375 px: page text is visible behind the translucent form.
   - Step 1 code block at 320 px: the page does not overflow, but the code scrolls inside its panel (270 px visible, 485 px of content), so long lines are clipped until scrolled.
-  - Mobile scroll lock survives the desktop handoff: open the menu at 767 px, resize to 768 px, and the body stays locked (`.mobile-scroll-lock`, which also sets `margin-right: 20rem`).
-  - Open mobile menu: Tab leaves the panel, Escape does not close it, and links and the toggle show no focus ring. The burger is 20x24 px, below the 24x24 minimum.
   - Contrast below AA: light footer copyright `#ababab` on white is 2.30:1; dark code line numbers `#686868` on `#181819` are 3.18:1.
-  - Keyboard focus: only footer links and "Your Privacy Choices" show a focus style; header links, the theme toggle and the main buttons show none. Playwright's WebKit showed none at all.
+  - Keyboard focus: the mobile menu controls and the theme switcher show a focus ring (see below); desktop header links and the main buttons still show none. Playwright's WebKit showed none at all before that change.
   - react-select scrollbar: uses an undefined token and only `::-webkit-scrollbar`, so Firefox ignores it.
   - `/images/sm-share.png` returns 404.
   - No `prefers-reduced-motion` or `prefers-color-scheme` handling.
+
+## Fixed on 2026-12-09 (mobile menu redesign)
+
+These three failures from the list above no longer reproduce in Chromium, Firefox and WebKit: the mobile bar and card have solid fills, so the page text no longer shows through; Escape closes the menu and returns focus to the button, Tab and Shift+Tab stay inside the panel, and the menu button, links and theme switcher show a focus ring (the menu button is 40x40); and the scroll lock is released when the viewport goes from 767 px to 768 px.
 
 ## Manual checklist for real Safari and iOS Safari
 
 Playwright cannot prove these. List the ones a change could affect in the PR and ask the human to run them (Safari desktop, and an iPhone with the dynamic toolbar):
 
-1. Mobile menu is readable over the page (backdrop blur).
+1. Mobile bar and menu card are readable over the page (solid fill, no blur needed), in both themes.
 2. Theme switch persists, over `http://localhost` and over an HTTPS preview URL (all app cookies use `secure: true`).
 3. The authorization redirect flow returns to the app and step 2 opens (`authCode` and `refresh` cookies, `sameSite: lax`).
 4. The 404 page height and the footer with the dynamic toolbar showing and hidden (`100vh` is used).
@@ -73,6 +74,9 @@ Playwright cannot prove these. List the ones a change could affect in the PR and
 6. Keyboard focus rings (Tab with Option enabled for links).
 7. react-select menu scrollbar and the page scrollbar gutter (ignored before Safari 18.2).
 8. The OneTrust consent modal on a preview deploy.
+9. Mobile menu focus: Tab and Shift+Tab stay inside the panel, with and without full keyboard access (Safari skips buttons and links on Tab by default).
+10. The theme switcher focus ring uses `:has(:focus-visible)` (Safari 15.4+, Firefox 121+): check it on the oldest supported Safari.
+11. Tapping the menu button, menu links and the theme switcher on an iPhone shows the pressed fill and no highlight box or text selection.
 9. Fonts and layout shift on first load.
 
 ## How to run each check

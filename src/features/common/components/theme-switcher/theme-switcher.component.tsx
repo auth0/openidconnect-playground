@@ -44,6 +44,9 @@ export const ThemeSwitcherComponent: React.FC<ThemeSwitcherComponentProps> = ({
             <SunIcon/>
           </span>
         </span>
+        <span className={styles.round} aria-hidden="true">
+          {theme !== DEFAULT_THEME ? <MoonIcon /> : <SunIcon />}
+        </span>
       </label>
     </div>
   );

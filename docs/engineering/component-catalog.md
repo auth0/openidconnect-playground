@@ -4,7 +4,7 @@
 
 ## 1. Look and feel
 
-Spacious around the hero, banners and reading column; dense inside the debugger (numbered rows, thin dividers, square code panels). Corners signal role: buttons 6 px, mobile nav rows and resource cards 12 px, debugger panel 8 to 24 px, configuration modal square. Brand gradients appear only in the castle art, CTA outlines and fills, and the 404. Light: white and pale gray surfaces. Dark: near-black surfaces with the same saturated art. The configuration modal is translucent with a shadow; the mobile menu relies on blur with no fill. Motion is limited to the menu icon, theme toggle and debugger expansion.
+Spacious around the hero, banners and reading column; dense inside the debugger (numbered rows, thin dividers, square code panels). Corners signal role: buttons 6 px, resource cards 12 px, mobile nav rows 16 px, debugger panel 8 to 24 px, configuration modal square. Brand gradients appear only in the castle art, CTA outlines and fills, and the 404. Light: white and pale gray surfaces. Dark: near-black surfaces with the same saturated art. The configuration modal is translucent with a shadow; the mobile bar and menu card have solid fills. Motion is limited to the menu icon, theme toggle and debugger expansion.
 
 ## 2. Typography (size / line-height / weight / tracking, CSS px)
 
@@ -73,7 +73,7 @@ Assets are in `public/images/`; sizes are rendered CSS px.
 | Handbook banner | `handbook-bg-pattern.svg` and `handbook-texture.svg` decorative; `handbook-cover.svg` alt "The OpenID Connect Handbook by Bruno Krebs"; cover 170x188 below 768, 252x278 above |
 | Auth0 banner | `auth0-banner.svg` alt "Auth0 login form", 279x332 at 320, 364x433 at 1536, `contain`; layers `auth0-badge-rectangle-group.svg`, `auth0-banner-subtract.png` |
 | Footer | `auth0-footer-logo-light.svg` / `-dark.svg`, 234x34 at 1536 |
-| Glyphs | Burger and X are CSS bars; theme sun and moon, button arrows (12 px below 768, 14 px above), picker chevron, gear, modal close and caution are component-rendered |
+| Glyphs | Burger and X are CSS bars; theme sun and moon (below 992 px the round theme button shows only the current mode's icon), button arrows (12 px below 768, 14 px above), picker chevron, gear, modal close and caution are component-rendered |
 
 ## 6. Components
 
@@ -82,9 +82,9 @@ Each folder has `<name>.component.tsx` and `<name>.module.scss`. Feature folders
 | Component (route) | Variants, states and geometry |
 | --- | --- |
 | `header` (all) | Fixed desktop bar from 768, z-index 100, 64 px row plus 16 px padding; active route has a 2 px underline; link hit areas 68/83/79x32 at 768 |
-| `mobile-header` (all) | Fixed 64 px bar, 16 px from edges, radius 16, `blur(32px)`, z-index 100; burger and X; transparent blurred link panel; active route is a filled row |
-| `theme-switcher` (all) | Checkbox, 44x24 label, radius 12; track and thumb 300 ms, icons 500 ms; desktop persistence verified |
-| `hero-jumbotron` (`/`, `/introduction`) | Title, text, castle and a local gradient-outline "Try it now" link (not the shared gradient button); stack on mobile, split from 768 |
+| `mobile-header` (all) | Floating bar below 768: fixed 8 px from the top and 16 px from the sides, 64 px tall, radius 32, 1 px `border_default`, solid `bg_layer`, z-index 100. Logo and title left; theme button and a 40x40 round menu button (burger, X when open) right. Open: a separate solid card fixed at 80 px, padding 8, radius 24, links min 44 px tall with radius 16, active and pressed fill `bg_layer_alternate-bold`. Escape closes and returns focus to the button; Tab stays inside the bar and card; closes and releases the scroll lock from 768. Focus ring `border_focus`; tap highlight off, pressed state instead |
+| `theme-switcher` (all) | Native checkbox named "Toggle Theme" in both headers. Below 992: a 40x40 round button, 1 px `border_default`, `bg_layer_alternate` ring, 28 px `bg_layer` disc showing the sun (light) or moon (dark); pressed disc `bg_layer_alternate-bold`. From 992: the 44x24 sliding toggle, radius 12; track and thumb 300 ms, icons 500 ms. Focus ring `border_focus` at all widths; tap highlight off |
+| `hero-jumbotron` (`/`, `/introduction`) | Title, text, castle and a local gradient-outline "Try it now" link (not the shared gradient button); stack on mobile, split from 768. Below 768 the section starts at the top of the page with 72 px of top padding, so its background and artwork continue behind the floating bar; the 404 does the same (padding and `min-height` adjusted) |
 | `button` (via pages) | 12x32 padding, 8 gap, radius 6, 48 px tall; full width below 768, fit-content with 150 px minimum from 768. **Default** solid blue; **Transparent** 1 px neutral border; **Gradient** 1.5 px transparent border over layered gradients. Busy spinner 24 px, 2 s loop. No shared hover or pressed CSS found. Hero and Auth0 banner apply local treatments |
 | `debugger-picker` (`/`) | React Select; one option; selected dot; blue edge when focused. 327x62, radius 4, padding 12x8 at 375; option row 326x40. Global and toolbar overrides both apply |
 | `debugger-toolbar` (`/`) | Uppercase label, picker, configuration action; stacked on mobile, divided row from 768 |
@@ -115,7 +115,7 @@ Each folder has `<name>.component.tsx` and `<name>.module.scss`. Feature folders
 | Component | Parent and children | Tokens and breakpoints | Canonical shared pattern |
 | --- | --- | --- | --- |
 | Header, MobileHeader | layout, ThemeSwitcher | `bg_layer`, `fg_link`, `fg_bold`, `bg_layer_alternate-bold`; 768, 992, 1200 | **Nav link:** desktop `.headerItem > a`, mobile `.menuItemLink`; no shared link component |
-| ThemeSwitcher | both headers | layer and border tokens | **Theme control:** `ThemeSwitcher`; theme applied by `app/layout.tsx` |
+| ThemeSwitcher | both headers | `bg_layer`, `bg_layer_alternate`, `bg_layer_alternate-bold`, `border_default`, `border_focus`; 992 | **Theme control:** `ThemeSwitcher`; theme applied by `app/layout.tsx` |
 | Hero, 404 | page, art | `fg_bold`, `fg_default`, `bg_button_primary_hero`; 768, 992, 1200 | **Page container:** `ExtendedGrid`, `InnerContentGrid`, `InnerContentFlex` (header and footer use their own rails) |
 | Toolbar, Steps | home, Picker, Step 1-4, Codeblock, Button | layer, light border, focus tokens; 768, 992, 1200 | **Debugger panel:** `.content` in `DebuggerSteps`; **code panel:** `Codeblock` |
 | ConfigurationModal | debugger, native select, inputs, Button | `bg_modal`, `border_light`, `border_modal_input`; 768 | **Modal:** `ConfigurationModal` (separate from consent; native select, not React Select) |
@@ -125,18 +125,22 @@ Each folder has `<name>.component.tsx` and `<name>.module.scss`. Feature folders
 
 ## 9. Header and mobile navigation (baseline for nav changes)
 
-Rectangles are x, y, width, height on `/`, both themes. Closed bar: 16 px from edges, 64 px tall, radius 16, z-index 100, `bg_layer`, `blur(32px)`.
+Measured on 2026-12-09 on `/` in Chromium, light theme (dark is identical in geometry). Rectangles are x, y, width, height. Closed bar: 16 px from the sides, 8 px from the top, 64 px tall, radius 32, z-index 100, solid `bg_layer`, 1 px `border_default`, no `backdrop-filter`.
 
 | Width | Closed | Open |
 | --- | --- | --- |
-| 320 | inner nav `32,0,256,64`; burger `268,20,20,24` | panel `16,72,288,199`; links 280x44; switch `256,233,44,24` |
-| 375 | inner nav `32,0,311,64`; burger `323,20,20,24` | panel `16,72,343,199`; links 335x44; switch `311,233,44,24` |
-| 767 | inner nav `32,0,703,64`; burger `715,20,20,24` | panel `16,72,735,199`; links 727x44; switch `703,233,44,24` |
-| 768 | desktop nav `24,16,720,64`; no burger; inline links, right-aligned switch | mobile panel is `display:none` |
+| 320 | bar `16,8,288,64`; theme button `207,20,40,40`; menu button `255,20,40,40` | card `16,80,288,150`; first link `25,89,270,44` |
+| 375 | bar `16,8,343,64`; theme button `258,20,40,40`; menu button `306,20,40,40` | card `16,80,343,150`; first link `25,89,325,44` |
+| 767 | bar `16,8,735,64`; theme button `650,20,40,40`; menu button `698,20,40,40` | card `16,80,735,150`; first link `25,89,717,44` |
+| 768 | desktop nav; no menu button; inline links; theme button `704,28,40,40` | mobile bar and card are `display:none` |
+| 991 | desktop nav; theme button `927,28,40,40` | n/a |
+| 992 | desktop nav; sliding toggle `900,36,44,24` | n/a |
 
-- **Panel:** fixed at 72 px (8 px below the bar), no full-page scrim, transparent, `blur(32px)`; padding 4; links 12x8 padding, radius 12; active fill `#f1f1f1 / #383838`; theme row after a 16 px gap and a 1 px divider.
-- **Motion:** burger bars 200 ms; menu declares 300 ms but toggles `display`; a visible fade not verified.
-- **Shared with desktop:** logo asset, link destinations and `ThemeSwitcher`. Not shared: active treatment (filled row vs underline) and the separate nav module. Desktop has no "Switch Theme" label.
+- **Card:** fixed at 80 px (8 px below the bar), solid `bg_layer`, 1 px `border_default`, padding 8, radius 24, scrolls inside when taller than the viewport (`100dvh` with a `100vh` fallback). Links: min 44 px tall, padding 12x16, radius 16, no text selection; the current page and the pressed link use `bg_layer_alternate-bold`. There is no "Switch Theme" row: the theme control lives in the bar.
+- **Keyboard:** Escape closes the menu and returns focus to the menu button. Tab and Shift+Tab move focus manually and stay inside the bar and card (Safari skips buttons and links on Tab by default, so every move is computed). The menu closes and the scroll lock is released when the viewport reaches 768 px, and whenever the path changes (including browser Back and Forward, which never reopen a closed menu).
+- **Page start below 768:** the first section (hero or 404) starts at the top with 72 px of top padding, so its background shows behind the bar. From 768, `main` has its old top margin (72 px, 104 px from 992).
+- **Motion:** burger bars 200 ms and the card fade 200 ms, both only under `prefers-reduced-motion: no-preference`.
+- **Shared with desktop:** logo asset, link destinations and `ThemeSwitcher`. Not shared: active treatment (filled row vs underline) and the separate nav module.
 
 ## 10. Rules for adding or changing a component
 
