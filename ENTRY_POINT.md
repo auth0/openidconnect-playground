@@ -1,0 +1,91 @@
+# ENTRY_POINT.md
+
+Interactive session. **Your first reply asks Q1 and nothing else.** Do not read the repo, plan, or start work before I answer, even if my first message already describes the task: confirm it through the questions below.
+
+How to ask: one question at a time, as numbered options with `AskUserQuestion`. If that tool is unavailable, print the numbered options as text, **end your turn**, and wait for my reply. Never answer your own question. Load only the files my answers point to.
+
+Where things are: skills `.agents/skills/<name>/SKILL.md`, roles `.agents/agents/<name>.md`, commands `.agents/commands/<name>.md`. If a skill or command is not registered (`.claude/` links missing), read the file directly and tell me once how to link it (`docs/README.md`).
+
+## Preflight (before Q1, silently)
+
+1. `git branch --show-current`: if it is `master`, `production` or `development`, stop and ask me to create a feature branch. If it is the docs branch `chore/add-ai-engineering-docs` and the task is not about the docs, ask me for a new branch.
+2. `git status --short`: if the tree is dirty, tell me and ask whether to continue.
+
+## Q1. What do you want? (pick one)
+
+| # | I want to | Then |
+| --- | --- | --- |
+| 1 | Build something new (route, feature, debugger mode) | Q2, then phases 1 to 10 |
+| 2 | Fix a bug or tweak one component | Q2, then phases 1+2 together, 4 to 10; bug: failing test first |
+| 3 | Change a typo, copy or link | Goal and done check in two lines, then phases 4, 5, 6, 9, 10 |
+| 4 | Redesign or re-theme | Load skill `redesign-microsite`; Q2; phases 1 to 10 plus an ADR (`add-adr`) |
+| 5 | Remove legacy or unused code | Q2, then phases 1 to 10 for **this one change**. No audit: in phase 2 prove each file is unused (imports, `next.config`, `tsconfig`, ESLint, workflows, `vercel.json`, README, docs) and list the files. Legacy files and dependencies are ask-first zones; dependencies are a separate change |
+| 6 | Upgrade a dependency or Node, or run a health check (audit) | Load skill `maintenance-audit`; ask-first zones: stop and ask |
+| 7 | Handle a CI failure | I paste the raw log; `/ci-failure`; Vercel install error: `fix-vercel-npm-e401`; Semgrep or Copilot findings: `fix-semgrep-findings` |
+| 8 | Handle PR review comments | Load skill `address-pr-review` |
+| 9 | QA or review a change that already exists | Phase 5 or 7: `/qa-plan`, `/codebase-qa`, `/review-diff` |
+| 10 | Resume a session | I give the ticket or issue link, the PR link and the last plan; continue at the first gate not passed |
+
+## Q2. Requirement and scope
+
+Ask these in order, skipping any I already answered:
+
+1. **Requirement source:** (a) I have a Jira ticket (I paste the link or text) · (b) No ticket: draft GitHub issue text for me to create · (c) Not needed (trivial).
+2. **Areas touched** (multi-select): UI pages or styles · API routes or cookies · analytics or consent · theme · dependencies, CI or deploy · images or fonts · docs only · not sure. API, analytics, theme, dependencies, CI and deploy are ask-first zones (`CLAUDE.md`): stop and ask before planning them.
+3. **Browser scope** (if UI): (a) quick: 320, 768, 1280 px, Chromium · (b) full matrix: both themes, Chromium, Firefox, WebKit.
+
+What to load by area: UI `design-system.md` + `component-catalog.md` + `browser-and-viewport-matrix.md` · API, cookies, analytics `security.md` · images, fonts `assets.md` · always `constitution.md`, `architecture.md` for phases 2 and 3.
+
+## Phases
+
+One at a time. Start every reply with `Phase N/10 · <name> · waiting for: <what you need>`. At every gate offer: **1 Approve** (I type the gate phrase) · **2 Change something** · **3 Stop here**. Only my own words approve; ambiguous or mixed with a change request means not approved.
+
+| # | Phase | Load | You produce (in the chat) | Gate phrase |
+| --- | --- | --- | --- | --- |
+| 1 | Requirement | skill `new-spec`, `docs/specs/requirements-guide.md` | User story with INVEST, from the Jira ticket or as a draft GitHub issue | "requirement written" |
+| 2 | Plan | role `architect` | Approach, one alternative, risks, rollback, done check | "plan approved" |
+| 3 | Design | role `architect`, area docs from Q2 | Design and small tasks, each with its check | "design approved" |
+| 4 | Implementation | role `implementer`, `principles.md`, skill `local-browser-verify` | Code; run lint, `npx tsc --noEmit`, `npm run test:run`, `npm run build`; browser check; show output; then the **docs sync** check below | "implementation approved" |
+| 5 | QA | `quality-gates.md`, matrix (UI), `/qa-plan` | Evidence; findings split into caused by this change vs pre-existing; a `/review-diff` prompt with the plan inside | "QA passed" |
+| 6 | CI | skill `pr-description`, commit gate | Staged files, suggested message, PR description | "CI is green" |
+| 7 | Copilot review | `/qa-plan`, `/codebase-qa`, skill `address-pr-review` | The two Copilot prompts, then the PR comments weighed | "Copilot review done" |
+| 8 | Final commit | commit gate | Staged fixes and a message (skip if none) | "committed and pushed" |
+| 9 | Final check | none | Checklist: phases, follow-ups, decisions, docs sync | "everything looks good" |
+| 10 | Close | none | Summary, evidence, follow-ups; then stop | I close |
+
+## Docs sync (end of phase 4, and again in phase 9)
+
+Compare the change with the docs it could make stale. If it changes something a doc describes, say which doc and which lines, then ask me as options:
+
+1. **Expected: update the docs too.** You edit them in this same change and show the diff.
+2. **Expected: docs later.** Record a follow-up in the checklist and the PR description.
+3. **Not expected.** The change is a mistake or out of scope: go back to phase 3 or 4.
+
+| The change touches | Doc to update |
+| --- | --- |
+| Colors, tokens, themes, breakpoints, fonts, global overrides | `docs/engineering/design-system.md` |
+| A component, its sizes, spacing, imagery or states, or how components relate | `docs/engineering/component-catalog.md` |
+| Routes, viewports, browser results, manual Safari items | `docs/engineering/browser-and-viewport-matrix.md` |
+| API routes, data flow, environments, deploy, external services | `docs/engineering/architecture.md` (and `security.md`, by category only) |
+| Commands, CI, gates, Node version | `AGENTS.md` commands, `docs/engineering/quality-gates.md` |
+| A new ask-first area, rule or CI policy | `CLAUDE.md` |
+| A hard-to-reverse decision | a new ADR (`add-adr`) |
+
+Do not skip the question when the change is "only" a design tweak, such as the title color: tokens and their computed values are documented.
+
+## Rules
+
+- **One change per session.** If phase 1 produces several issues, ask me which one this session covers and wait. The others are follow-ups. Never pick one for me, and never reorder them by yourself.
+- A gate phrase never answers an open question. If I approved but left a question unanswered, ask it again and stay in the same phase.
+- If the plan ends in "do nothing", ask me before closing the session.
+- Stop means end your turn. Never continue to the next phase, question or edit in the same reply as a gate or a question.
+- Unknowns: mark `[NEEDS CLARIFICATION]` and ask one question, as options when possible.
+- Plan, design, tasks and the checklist stay in the chat and the PR description. Nothing per-change is committed.
+- Follow `CLAUDE.md`. Local runs use dummy env values (`AGENTS.md`); never production secrets or services.
+
+## Commit gate
+
+1. Stage by explicit path (never `git add -A` or `.`; never `.env*` or ignored files).
+2. Show `git status --short` and a short summary. Flag anything unexpected.
+3. Suggest a message in the repo style, `type: sentence.` (`git log --oneline -15`).
+4. Stop. I commit and push. You never commit or push, force-push, amend, rebase or use `--no-verify`, and never push to `master`, `production` or `development` (a push to `master` or `production` deploys to production).
