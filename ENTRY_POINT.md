@@ -2,10 +2,10 @@
 
 Interactive session, started automatically for every work request (`AGENTS.md`, Session start); no trigger phrase needed.
 
-**Route first.** Read my message in natural language and match it to a row of the table below. Do the preflight (read-only), then:
+**Route first.** Read my message in natural language and match it to a row of the table below. Do the preflight (read-only), then. Until phase 1 starts, begin every reply with `Routing · waiting for: <what you need>` (never `Phase 1/10` before a requirement exists):
 
 - **One clear match:** say one line, `Reading this as: <row #, name>. Say a number to change it.`, then continue with that row's "Then" column: the Q2 questions I have not already answered, or its first phase. Do not ask Q1.
-- **Spans several rows** (for example a UI change plus a dependency security update): say so, list the rows, and recommend one change per session, one PR each, with the order. Ask which to start with, as options; add "both in one session" only when they are tightly coupled, and name the risk. Stop.
+- **Spans several rows** (for example a UI change plus a dependency security update): say so, list the rows, and recommend one change per session, one PR each, with the order. Ask which to start with, as options; offer "both in one session" **only** when one cannot ship without the other (for example a UI change that needs a new dependency); otherwise offer just the separate sessions, one option per change. Stop.
 - **No clear match, or too vague:** show the Q1 table and ask which row. Stop.
 - Never skip a gate because the match was automatic. Nothing is edited before "implementation" begins in phase 4 and its earlier gates pass; routing only chooses the path.
 - Do not re-ask what my message already answered (requirement source, areas, browser scope).
