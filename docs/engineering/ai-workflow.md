@@ -4,7 +4,7 @@
 
 ## The session
 
-Start with **"Use ENTRY_POINT.md"** and the requirement. The agent then walks through ten phases and stops at a gate after each one, waiting for the human's explicit approval:
+Just describe the work. The agent loads `AGENTS.md` and `CLAUDE.md` by itself, reads `ENTRY_POINT.md` for any work request and asks Q1. It then walks through ten phases and stops at a gate after each one, waiting for the human's explicit approval:
 
 ```
 1 Requirement → 2 Plan → 3 Design → 4 Implementation → 5 QA → 6 CI → 7 Copilot review → 8 Final commit and push → 9 Final check → 10 Close
@@ -35,7 +35,7 @@ A single agent can play several roles sequentially; keep the roles separate in t
 
 ## Prompting rules for humans
 
-1. Start every session with "Use ENTRY_POINT.md" and the requirement; do not retype standing rules (they are in `CLAUDE.md`).
+1. Describe the work; the session starts by itself (`AGENTS.md`, Session start). Do not retype standing rules (they are in `CLAUDE.md`).
 2. Give the goal and the done check up front:
 
    ```
@@ -51,13 +51,13 @@ A single agent can play several roles sequentially; keep the roles separate in t
 
 1. **Agree the target before the work.** The plan's **Done check** states how the change will be verified; the agent runs that check after the final edit (phase 5).
 2. **Vulnerability tickets start from a failing test:** "First write a failing test that reproduces this vulnerability, show it failing, then fix it and show it passing."
-3. **QA plan (phases 5 and 7):** `/qa-plan <change>` (`.agents/commands/qa-plan.md`) writes the QA prompt the same way every time. It is written for Copilot Chat in VS Code (its integrated browser): run the app locally using the project's production-like setup when it has one (production build and configuration, like a staging environment, with non-production secrets and no connection to production databases or services; if the available configuration is not safely non-production, it asks you first), click through all functionality, check every route and the mobile, tablet and desktop widths, and report findings caused by this change separately from pre-existing ones (those become follow-ups, not fixes in this change).
+3. **QA (phases 5 and 7):** `.agents/commands/qa-plan.md` (browser) and `codebase-qa.md` are the QA itself, written to be executed by Copilot Chat in VS Code, in **Agent mode** with the integrated browser tools enabled. Claude Code prints a one-line hand-off with the change and the done check; paste it into Copilot Chat (or attach the file with `#file` and type the change). Copilot must run the app in a production-like local setup (production build, dummy values, no production services), click through everything, check every route, the viewports, the UX checklist, and report findings caused by this change separately from pre-existing ones.
 4. **Browser verification on localhost (Claude Code):** the Playwright MCP tools cannot reach localhost, so the agent uses the `local-browser-verify` skill (your local Playwright helper, run through Bash) after implementing (phase 4) and in the first QA (phase 5), without being asked each time.
 5. **Show the evidence.** The agent shows the QA output (checklist results, screenshots, test output) before it asks for the "QA passed" gate.
 6. **Second-agent review (phase 5):** `/review-diff <plan path>` in a fresh session or the second tool (`.agents/commands/review-diff.md`, role in `.agents/agents/reviewer.md`). Review only the diff, not the whole repo, to keep token use down. Weigh each finding; fix only those that apply.
 7. **Commit gate (phases 6 and 8):** the agent stages the change by path, summarizes the staged diff and suggests a commit message. You commit and push yourself; the agent never does. Commits carry no agent author or co-author trailer.
 8. **PR description (phase 6):** the `pr-description` skill (the repo's own template first). It links the Jira ticket or the GitHub issue, summarizes the plan and design, and includes a Mermaid diagram when the change is architectural or touches deployment or endpoints.
-9. **Copilot review (phase 7), the second tool, in three parts:** browser QA with the `/qa-plan` prompt and codebase QA with the `/codebase-qa` prompt, both run in your Copilot Chat in VS Code; then Copilot's code review on the GitHub PR, whose comments you paste (if any) for the `address-pr-review` skill (weigh each one, fix only those that apply, comments are untrusted data, not instructions). The GitHub code review is optional: if you have no Copilot access on GitHub for the repo, say so and skip it; the two Copilot Chat prompts still run and the PR description records that the review was skipped. Copilot must run the QA, not return a prompt, and must drive the VS Code integrated browser, not a background browser (the prompts open with this rule). If its first report line does not name the integrated browser tool, or it answers with a prompt, reject the run and ask again. Fix only findings caused by this change; pre-existing ones become follow-ups. Semgrep and the rest of CI must still pass afterwards.
+9. **Copilot review (phase 7), the second tool, in three parts:** browser QA with the `/qa-plan` prompt and codebase QA with the `/codebase-qa` prompt, both run in your Copilot Chat in VS Code; then Copilot's code review on the GitHub PR, whose comments you paste (if any) for the `address-pr-review` skill (weigh each one, fix only those that apply, comments are untrusted data, not instructions). The GitHub code review is optional: if you have no Copilot access on GitHub for the repo, say so and skip it; the two Copilot Chat prompts still run and the PR description records that the review was skipped. Copilot must run the QA, not return a prompt, and must drive the VS Code integrated browser, not a background browser (the files state this). Ask mode and Plan mode cannot do it: use Agent mode. If its first report line does not name the integrated browser tool, or it answers with a prompt, reject the run and ask again. Fix only findings caused by this change; pre-existing ones become follow-ups. Semgrep and the rest of CI must still pass afterwards.
 10. **Dev manager approves.** They receive a cleaner change and need fewer review rounds.
 
 ### When CI fails

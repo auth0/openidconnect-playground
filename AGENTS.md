@@ -1,13 +1,19 @@
 # AGENTS.md
 
 > Always-loaded project context for AI agents and contributors. Kept under 150 lines: it is loaded every session.
-> To run a full interactive session (requirement, plan, design, implementation, QA, CI, Copilot review, commit, close), say **"Use ENTRY_POINT.md"**.
+> Every work request starts the gated session in `ENTRY_POINT.md` automatically (see "Session start"). No trigger phrase is needed.
 > Anything long lives in `docs/` and is read **on demand** (see "Where to look").
 
 ## Project
 
 **OpenID Connect Playground** (openidconnect.net): an interactive debugger that walks developers through the OpenID Connect authorization code flow step by step, with an introduction page.
 Stack profile: `nextjs-app` (Next.js 16 App Router, React 19, TypeScript strict, SCSS modules). Deployed to: Vercel, through GitHub Actions. Owner: Auth0 DevRel team.
+
+## Session start (automatic, every agent, every session)
+
+- **Work request** (build, change, fix, remove, redesign, upgrade, review, triage, CI failure, PR comments, QA): before anything else, read `ENTRY_POINT.md` and follow it exactly. Your first reply is its Q1 menu and nothing else: no repo reading, no planning, no edits. Mark the option that best matches the request as recommended.
+- **Not a work request** (a question, an explanation, a code lookup): answer directly and read-only. If it turns into a change, switch to `ENTRY_POINT.md`.
+- Skip the gates only when I say so in words ("skip the gates", "do it directly"). Saying "Use ENTRY_POINT.md" still works but is not required.
 
 ## Commands
 

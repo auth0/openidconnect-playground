@@ -32,7 +32,7 @@
 ## Who runs what
 
 - **Author/agent, locally:** `npm run lint`, `npx tsc --noEmit`, `npm run test:run`, `npm run build` before opening the PR; the done check from the plan; the QA checklist (`/qa-plan`), with output shown before "done"; in Claude Code, a browser check on localhost with screenshots (`local-browser-verify`).
-- **Second agent:** reviews the uncommitted diff in a fresh session or the second tool before the dev manager sees it (see `.agents/agents/reviewer.md`).
+- **Second agent:** reviews the diff (uncommitted, or `git diff master...HEAD`) in a fresh session or the second tool before the dev manager sees it (see `.agents/agents/reviewer.md`).
 - **CI:** the unit tests and the E2E suite on every PR to `master`, plus the `semgrep-cloud-platform/scan` check. Which checks are required on `master` is not recorded in the repo. A failing Semgrep report is fixed with the `fix-semgrep-findings` skill before the done check counts as complete.
 - **Copilot (second tool):** browser QA (`/qa-plan`) and codebase QA (`/codebase-qa`) in Copilot Chat in VS Code, and, when the human has Copilot access on GitHub, Copilot's code review on the PR (optional; skipped otherwise). The human pastes the findings and comments to the agent (`address-pr-review` skill for the PR comments): fix the ones that apply, reply to or park the rest.
 - **Reviewer (dev manager):** the checklist below. Still approves every change.

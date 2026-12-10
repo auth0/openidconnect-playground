@@ -12,7 +12,7 @@ description: Independent review of a diff against the spec, constitution and qua
 **How to run it:** `/review-diff <plan and requirement text or links>` (`.agents/commands/review-diff.md`), in a **fresh session** or in the second tool/model used for QA, never in the session that wrote the change (an agent reviewing its own work tends to agree with itself). Review only the uncommitted diff, not the whole repo, to keep token use down. Do not edit anything. Prompt:
 
 ```
-You did not write these changes. Review the uncommitted diff in this repo against this plan and requirement: <plan and requirement text or links>
+You did not write these changes. Review the diff in this repo (`git diff`, or `git diff master...HEAD` if everything is committed) against this plan and requirement: <plan and requirement text or links>
 Look for bugs, requirements the plan asked for but the change misses, anything that breaks the CI security policies in CLAUDE.md, and changes the plan didn't ask for.
 List findings ranked by severity, each with the file and line. Don't edit anything.
 ```

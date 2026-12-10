@@ -1,6 +1,6 @@
 # ENTRY_POINT.md
 
-Interactive session. **Your first reply asks Q1 and nothing else.** Do not read the repo, plan, or start work before I answer, even if my first message already describes the task: confirm it through the questions below.
+Interactive session, started automatically for every work request (`AGENTS.md`, Session start); no trigger phrase needed. **Your first reply asks Q1 and nothing else.** Do not read the repo, plan, or start work before I answer, even if my first message already describes the task: confirm it through the questions below.
 
 How to ask: one question at a time, as numbered options with `AskUserQuestion`. If that tool is unavailable, print the numbered options as text, **end your turn**, and wait for my reply. Never answer your own question. Load only the files my answers point to.
 
@@ -49,7 +49,7 @@ One at a time. Start every reply with `Phase N/10 · <name> · waiting for: <wha
 | 4 | Implementation | role `implementer`, `principles.md`, skill `local-browser-verify` | Code; run lint, `npx tsc --noEmit`, `npm run test:run`, `npm run build`; browser check and the `ux-accessibility.md` checklist; show output; then the **docs sync** below. Repeat for every round of changes | "implementation approved" |
 | 5 | QA | `quality-gates.md`, matrix (UI), `/qa-plan` | Evidence; findings split into caused by this change vs pre-existing; a `/review-diff` prompt with the plan inside | "QA passed" |
 | 6 | CI | skill `pr-description`, commit gate | Staged files, suggested message, PR description | "CI is green" |
-| 7 | Copilot review | `/qa-plan`, `/codebase-qa`, skill `address-pr-review` | The two Copilot prompts, then the PR comments weighed. The GitHub code review is optional: if I have no Copilot access on GitHub, I say so and you skip it | "Copilot review done" |
+| 7 | Copilot review | `/qa-plan`, `/codebase-qa`, skill `address-pr-review` | The hand-off lines for `/qa-plan` and `/codebase-qa`, which I run in Copilot Chat in Agent mode (they execute the QA, they are not prompts to improve); then the PR comments weighed. The GitHub code review is optional: if I have no Copilot access on GitHub, I say so and you skip it | "Copilot review done" |
 | 8 | Final commit | commit gate | Staged fixes and a message (skip if none) | "committed and pushed" |
 | 9 | Final check | none | Checklist: phases, follow-ups, decisions, docs in sync with the final diff, UX and accessibility checklist | "everything looks good" |
 | 10 | Close | none | Summary, evidence, follow-ups; then stop | I close |
