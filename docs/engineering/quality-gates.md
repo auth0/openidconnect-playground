@@ -15,7 +15,7 @@
 | Build | `npm run build` with dummy env values (`AGENTS.md`) | success, no new warnings | Only indirectly, by the Vercel deploy |
 | Regression | `/qa-plan` in a production-like local run (`npm run build`, `npm start`, dummy values, no production services) | no new failures; each finding classified as caused by this change or pre-existing | No |
 | Responsive and browsers | `docs/engineering/browser-and-viewport-matrix.md` | no overflow or broken navigation in the matrix; Safari items listed | No (WebKit is not in the Playwright config) |
-| Accessibility | manual keyboard pass | visible focus on every control you touch; no automated axe check exists | No |
+| Accessibility and UX | the checklist in `ux-accessibility.md` (keyboard pass, focus, targets, contrast, names and states, reflow) | every control you touch passes; no automated axe check exists | No |
 | Performance | none configured | baseline to be measured | No |
 | Weight | none configured | baseline to be measured | No |
 | Security | org SCA scan on pushes to `master`; Semgrep (the GitHub check `semgrep-cloud-platform/scan` on every PR; not a workflow in this repo); no `npm audit` in CI | 0 high or critical findings; 0 secrets; no new third-party host | Partly (SCA on `master`; Semgrep to confirm) |

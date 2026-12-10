@@ -25,6 +25,7 @@ The author weighs each finding before acting and fixes only the ones that apply.
 3. Correctness: edge cases, error handling at boundaries, race conditions, unsafe input handling.
 4. Tests: do they actually fail without the change? Are they deterministic?
 5. SOLID/Clean smells listed in `principles.md`.
-6. Docs and ADR updated.
+6. Docs and ADR updated and matching the final diff (values, not just prose).
+7. UI: pattern, keyboard, focus, target size, contrast and names pass `docs/engineering/ux-accessibility.md`.
 
 **Output:** findings ranked by severity, each with file:line, the failure scenario, and a suggested fix. Explicitly say "no blocking findings" when true.

@@ -33,11 +33,12 @@ Local runs use dummy values set inline, never real secrets (names only, in `.env
 2. **KISS and YAGNI.** No dependency, framework or abstraction without a written reason (ADR).
 3. **Tokens, not literals.** New CSS uses the `--color_*` custom properties and the `$breakpoint-dimension-*` variables. Existing hard-coded hex is legacy: do not copy it.
 4. **Ask first in sensitive areas.** If a change touches an ask-first zone (`CLAUDE.md`), stop and ask before editing.
-5. **Do not break a viewport or a browser.** UI changes are checked in light and dark, at the viewports and engines in the matrix (Chromium, Firefox, WebKit; Safari by hand).
-6. **Security by default.** No secrets in the repo or the client bundle, no third-party resource without an ADR, user-supplied URLs and tokens are untrusted.
-7. **Small, reviewable changes.** One concern per PR. Generated and legacy files are never hand-edited.
-8. **Decisions are written down.** A hard-to-reverse choice gets an ADR in `docs/decisions/`.
-9. **Ask when blocked, assume when not.** Resolve ambiguity from the code and docs first; ask only for product decisions.
+5. **Usable and accessible by default.** UI follows established patterns and `docs/engineering/ux-accessibility.md` (WCAG 2.2 AA). Docs stay in sync with every change, mandatory.
+6. **Do not break a viewport or a browser.** UI changes are checked in light and dark, at the viewports and engines in the matrix (Chromium, Firefox, WebKit; Safari by hand).
+7. **Security by default.** No secrets in the repo or the client bundle, no third-party resource without an ADR, user-supplied URLs and tokens are untrusted.
+8. **Small, reviewable changes.** One concern per PR. Generated and legacy files are never hand-edited.
+9. **Decisions are written down.** A hard-to-reverse choice gets an ADR in `docs/decisions/`.
+10. **Ask when blocked, assume when not.** Resolve ambiguity from the code and docs first; ask only for product decisions.
 
 ## Where to look (read only what the task needs)
 
@@ -47,7 +48,7 @@ Local runs use dummy values set inline, never real secrets (names only, in `.env
 | Write a requirement (user story, INVEST) | `docs/specs/requirements-guide.md`, `docs/specs/_template/spec.md` |
 | Any code change | `docs/engineering/constitution.md`, `docs/engineering/principles.md` |
 | Layout, folders, data flow, environments | `docs/engineering/architecture.md` |
-| Visual change, new component | `docs/engineering/design-system.md`, `docs/engineering/component-catalog.md`, `docs/engineering/browser-and-viewport-matrix.md`, `docs/engineering/assets.md` |
+| Visual change, new component | `docs/engineering/ux-accessibility.md`, `docs/engineering/design-system.md`, `docs/engineering/component-catalog.md`, `docs/engineering/browser-and-viewport-matrix.md`, `docs/engineering/assets.md` |
 | Before a PR, the PR description | `docs/engineering/quality-gates.md`, `.agents/skills/pr-description/` |
 | API routes, cookies, analytics, dependencies | `docs/engineering/security.md` |
 | How to work with an agent | `docs/engineering/ai-workflow.md` |

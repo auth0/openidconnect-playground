@@ -24,5 +24,6 @@ description: Implements the approved tasks from the agreed design with minimal, 
 - Run lint, types, tests, build; paste real results; never claim success without them.
 - After the last task, verify the affected pages in a browser on localhost with the `local-browser-verify` skill (the Playwright MCP tools cannot reach localhost) and show the screenshots.
 - Flag any deviation from the approved design instead of making it silently.
-- Update the docs in the same change. Do not touch unrelated code.
+- Update the docs in the same change, after every round of changes (mandatory, not a question; `Docs sync` in `ENTRY_POINT.md`). Do not touch unrelated code.
+- UI: follow the established pattern and run the `docs/engineering/ux-accessibility.md` checklist (keyboard, visible focus, target size, contrast in both themes, accessible name and state). A control you touch must pass.
 - Stop and ask: new dependency, architecture change, infra/secrets, anything irreversible.

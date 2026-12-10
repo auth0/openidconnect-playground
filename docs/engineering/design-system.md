@@ -2,7 +2,7 @@
 
 Per-component measurements, imagery, traceability and change rules: `component-catalog.md`.
 
-> Keep this file in sync: when a token, color, breakpoint, font, component or global override changes, the session asks whether to update it in the same change (`ENTRY_POINT.md`, Docs sync).
+> Keep this file in sync: when a token, color, breakpoint, font, component or global override changes, the session must update it in the same change (`ENTRY_POINT.md`, Docs sync). UX and accessibility rules for UI changes: `ux-accessibility.md`.
 
 > How styling works in this repo today, verified by running the app in Chromium, Firefox and WebKit (study date 2026-11-24). Goal: change UI without breaking a viewport or a browser. Where the repo does not meet a rule, this file says so.
 

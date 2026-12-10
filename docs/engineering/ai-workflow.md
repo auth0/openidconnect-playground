@@ -77,7 +77,7 @@ Known cases:
 3. Prefer editing existing files and patterns over adding new ones.
 4. Make the smallest change that satisfies the acceptance criteria. Do not over-comment (see `principles.md`).
 5. Run lint, types, tests, build; report failures verbatim; never claim success without evidence.
-6. Update the docs and the task checklist in the same change.
+6. Update the docs and the task checklist in the same change, after every round of changes. Mandatory: the session does not ask whether to.
 7. Stop and ask before: adding a dependency, changing the architecture, touching infra/secrets, or any irreversible action.
 8. Never commit or push. At the commit gate, stage by path and suggest a message; the human commits and pushes. No agent author or co-author on the commit.
 9. State how the change will be verified before implementing, and show the QA output before saying "done".

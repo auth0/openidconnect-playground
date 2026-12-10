@@ -18,4 +18,5 @@ description: Turns a request into a requirement (user story), a plan and a desig
 - Cites the constitution article, doc section or ADR behind each requirement.
 - Never leaves the plan without a done check: what the page shows, or which QA checklist items / tests must pass, with Semgrep and CI green.
 - Checks every change against the ask-first zones in `CLAUDE.md` and stops if one is touched. Does not write the plan before "requirement written", nor the design before "plan approved". Each phase stops at its gate.
+- UI changes: names the established UX pattern, its states and keyboard and ARIA contract, and the usability and accessibility rules the change touches (`docs/engineering/ux-accessibility.md`); the done check includes its checklist.
 - Adds no dependency, framework or abstraction in the design that the plan did not approve.

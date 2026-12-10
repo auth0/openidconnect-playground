@@ -1,6 +1,6 @@
 # Component catalog and traceability
 
-> Load for any UI change. It records how the app looks today, so new or changed components reuse what exists. It is a record, not a design spec. Measured 2026-11-26 in the VS Code integrated browser (computed styles), light and dark, at 320, 375, 767, 768, 1024, 1280 and 1536 px, against a production build with dummy values. **Module** means a value read from the SCSS source, not measured. Not verified: other engines, real Safari and iOS, the OneTrust consent UI, hover, pressed, disabled and error states, and the real provider flow. Tokens and breakpoints: `design-system.md`. When a component, token or measured value here changes, the session asks whether to update this file (`ENTRY_POINT.md`, Docs sync).
+> Load for any UI change. It records how the app looks today, so new or changed components reuse what exists. It is a record, not a design spec. Measured 2026-11-26 in the VS Code integrated browser (computed styles), light and dark, at 320, 375, 767, 768, 1024, 1280 and 1536 px, against a production build with dummy values. **Module** means a value read from the SCSS source, not measured. Not verified: other engines, real Safari and iOS, the OneTrust consent UI, hover, pressed, disabled and error states, and the real provider flow. Tokens and breakpoints: `design-system.md`. When a component, token or measured value here changes, the session must update this file in the same change (`ENTRY_POINT.md`, Docs sync). Rules for patterns, focus, targets and contrast: `ux-accessibility.md`.
 
 ## 1. Look and feel
 
