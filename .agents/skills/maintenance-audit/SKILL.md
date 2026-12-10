@@ -10,7 +10,7 @@ Delegate to the `quality-auditor` role. Measure; do not fix inside the audit.
 | Area | Do |
 | --- | --- |
 | Dependencies | `npm outdated`, `npm audit`; note majors, EOL runtimes (Node, Next), unused packages (several legacy dependencies are not imported) |
-| Security | CSP and header status (not configured today), third-party host scan, secret scan, GitHub Actions pinned by SHA (`tests.yaml` is not). Report security findings to the human in the chat only, not in the audit file (the repo is public) |
+| Security | CSP and header status, third-party host scan, secret scan, GitHub Actions pinned by SHA. Report security findings to the human in the chat only, not in the audit file (the repo is public) |
 | Accessibility | keyboard walk-through (focus rings are mostly removed today), contrast of tokens in both themes |
 | Performance | Lighthouse mobile, Web Vitals (field data if available), bundle report |
 | Assets | list images/fonts: format, bytes, dimensions, alt, lazy/eager, licenses |

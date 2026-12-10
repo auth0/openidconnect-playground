@@ -5,10 +5,12 @@
   @include Container;
   position: relative;
   overflow: hidden;
+  padding-top: $main-nav-height-mobile;
   border-radius: 0 0 8px 8px;
   background: linear-gradient(194deg, #171717 -23.81%, #191919 85.24%, #4016A0 130.44%, #3F59E4 161.16%);
 
   @media #{$breakpoint-dimension-sm} {
+    padding-top: 0;
     border-radius: 0 0 16px 16px;
   }
 

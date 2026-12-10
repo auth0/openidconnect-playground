@@ -18,6 +18,8 @@ Use `new-spec` with size = redesign. Include: goals and metrics, in/out of scope
 - Remove hard-coded values found in the baseline by mapping them to tokens (separate PR from visual changes when possible).
 
 ## 4. Components, then pages
+- Design with an established UX pattern and the rules in `docs/engineering/ux-accessibility.md` (keyboard, focus, target size, contrast, names and states); a redesign that looks better but fails them is not done.
+- Expect several rounds: after each, re-check and update the docs (`ENTRY_POINT.md`, Iterating and Docs sync).
 - Update shared components before page-specific CSS. One component family per PR.
 - Follow `docs/engineering/design-system.md` and `assets.md`; there is no screenshot script in this repo, so attach screenshots from the matrix run.
 
@@ -26,4 +28,4 @@ Use `new-spec` with size = redesign. Include: goals and metrics, in/out of scope
 - Attach before/after screenshots and metrics to the PR.
 
 ## 6. Document
-Update `design-system.md`, `AGENTS.md` project facts, and the spec status.
+Update `design-system.md`, `component-catalog.md`, `AGENTS.md` project facts, and the requirement status in the same change, after every round. Mandatory.

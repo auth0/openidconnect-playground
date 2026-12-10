@@ -8,8 +8,8 @@
   overflow: hidden;
   display: flex;
   align-items: center;
-  min-height: calc(100vh - #{$main-nav-height-mobile} - 20rem);
-  padding: 4rem 0;
+  min-height: calc(100vh - 20rem);
+  padding: calc(4rem + #{$main-nav-height-mobile}) 0 4rem;
   background: linear-gradient(
     194deg,
     #171717 -23.81%,
@@ -20,6 +20,7 @@
   border-radius: 0 0 8px 8px;
 
   @media #{$breakpoint-dimension-sm} {
+    min-height: calc(100vh - #{$main-nav-height-mobile} - 20rem);
     border-radius: 0 0 16px 16px;
     padding: 6rem 0;
   }

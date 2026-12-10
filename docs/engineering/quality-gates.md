@@ -8,17 +8,17 @@
 
 | Gate | Command | Threshold | Enforced in CI? |
 | --- | --- | --- | --- |
-| Lint | `npm run lint` | no new errors or warnings in files you touch. Baseline on 2026-12-02, after removing the legacy files: exit 1, 2 errors and 8 warnings; the 2 errors are in app code (`shell.component.tsx`, `mobile-header.component.tsx`) | No |
+| Lint | `npm run lint` | no new errors or warnings in files you touch. Baseline on 2026-12-09, after the mobile menu redesign: exit 1, 1 error and 8 warnings; the error is in app code (`shell.component.tsx`) | No |
 | Types | `npx tsc --noEmit` (no script exists) | 0 errors, `strict` (passes today) | No |
 | Unit tests | `npm run test:run` (Vitest, `tests/`) | pass (69 tests in 12 files today); new logic covered; bug fixes include a regression test | Yes (`npx vitest run`) |
 | E2E | `NODE_OPTIONS="--no-experimental-strip-types" npm run test:e2e` | pass on Chromium and Firefox | Yes (`npx playwright test`) |
 | Build | `npm run build` with dummy env values (`AGENTS.md`) | success, no new warnings | Only indirectly, by the Vercel deploy |
 | Regression | `/qa-plan` in a production-like local run (`npm run build`, `npm start`, dummy values, no production services) | no new failures; each finding classified as caused by this change or pre-existing | No |
 | Responsive and browsers | `docs/engineering/browser-and-viewport-matrix.md` | no overflow or broken navigation in the matrix; Safari items listed | No (WebKit is not in the Playwright config) |
-| Accessibility | manual keyboard pass | visible focus on every control you touch; no automated axe check exists | No |
+| Accessibility and UX | the checklist in `ux-accessibility.md` (keyboard pass, focus, targets, contrast, names and states, reflow) | every control you touch passes; no automated axe check exists | No |
 | Performance | none configured | baseline to be measured | No |
 | Weight | none configured | baseline to be measured | No |
-| Security | org SCA scan on pushes to `master`; Semgrep (the GitHub check `semgrep-cloud-platform/scan` on every PR; not a workflow in this repo); no `npm audit` in CI | 0 high or critical findings; 0 secrets; no new third-party host | Partly (SCA on `master`; Semgrep to confirm) |
+| Security | org SCA scan on pushes to `master`; Semgrep (the GitHub check `semgrep-cloud-platform/scan` on every PR) | 0 high or critical findings; 0 secrets; no new third-party host | Partly (SCA on `master`; Semgrep to confirm) |
 | SEO | metadata in `app/layout.tsx` | present; the og image `public/images/sm-share.png` is missing today | No |
 | Docs | spec, ADR and docs updated in the same PR | yes | No |
 
@@ -32,7 +32,7 @@
 ## Who runs what
 
 - **Author/agent, locally:** `npm run lint`, `npx tsc --noEmit`, `npm run test:run`, `npm run build` before opening the PR; the done check from the plan; the QA checklist (`/qa-plan`), with output shown before "done"; in Claude Code, a browser check on localhost with screenshots (`local-browser-verify`).
-- **Second agent:** reviews the uncommitted diff in a fresh session or the second tool before the dev manager sees it (see `.agents/agents/reviewer.md`).
+- **Second agent:** reviews the diff (uncommitted, or `git diff master...HEAD`) in a fresh session or the second tool before the dev manager sees it (see `.agents/agents/reviewer.md`).
 - **CI:** the unit tests and the E2E suite on every PR to `master`, plus the `semgrep-cloud-platform/scan` check. Which checks are required on `master` is not recorded in the repo. A failing Semgrep report is fixed with the `fix-semgrep-findings` skill before the done check counts as complete.
 - **Copilot (second tool):** browser QA (`/qa-plan`) and codebase QA (`/codebase-qa`) in Copilot Chat in VS Code, and, when the human has Copilot access on GitHub, Copilot's code review on the PR (optional; skipped otherwise). The human pastes the findings and comments to the agent (`address-pr-review` skill for the PR comments): fix the ones that apply, reply to or park the rest.
 - **Reviewer (dev manager):** the checklist below. Still approves every change.

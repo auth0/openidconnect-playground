@@ -14,7 +14,7 @@ If the error text is different, stop and use `/ci-failure` instead. Do not apply
 1. `vercel.json` sets `installCommand` to `node scripts/oidc-install.mjs`.
 2. The script runs on Vercel's build machine:
    - If `VERCEL_ENV` is unset (a local run), it just runs `npm ci`.
-   - Otherwise it requires `VERCEL_OIDC_TOKEN`, exchanges it at the JFrog Access API (`/access/api/v1/oidc/token`, OIDC provider named `vercel`) for a short-lived Artifactory token, rewrites `https://registry.npmjs.org/` to the Artifactory npm URL in `package-lock.json` (the Vercel checkout is ephemeral and the change is never committed), writes a temporary `.npmrc.oidc` (git-ignored) and runs `npm ci --userconfig .npmrc.oidc`, then deletes the file.
+   - Otherwise it requires `VERCEL_OIDC_TOKEN`, exchanges it with the private registry for a short-lived token, rewrites the registry URLs in `package-lock.json` (the Vercel checkout is ephemeral and the change is never committed), writes a temporary `.npmrc.oidc` (git-ignored) and runs `npm ci --userconfig .npmrc.oidc`, then deletes the file.
 3. The deploy workflows (`preview.yaml`, `development.yaml`, `production.yaml`) only call `vercel deploy`; they do not handle registry credentials.
 
 ## The failure messages and what each means
@@ -22,7 +22,7 @@ If the error text is different, stop and use `/ci-failure` instead. Do not apply
 | Message in the Vercel build log | Meaning | What to check (with the human) |
 | --- | --- | --- |
 | `VERCEL_OIDC_TOKEN is not set in <env>. Enable OIDC Federation in Vercel Project Settings > Security > Secure Backend Access with OIDC Federation.` | Vercel did not provide an OIDC token for that environment. | OIDC Federation is enabled in the Vercel project, and the token is issued for that environment (preview, development, production). |
-| `JFrog OIDC token exchange failed: <status> <statusText> - <body>` | JFrog rejected the token exchange. | The JFrog OIDC provider named `vercel` exists and trusts this Vercel project and environment (claims such as issuer, audience and subject). Needs JFrog admin access. |
+| `JFrog OIDC token exchange failed: <status> <statusText> - <body>` | JFrog rejected the token exchange. | The registry's OIDC trust for this Vercel project and environment is configured. Needs registry admin access. |
 | `JFrog OIDC token exchange returned no access_token.` | The exchange answered without a token. | Same as above; ask the human to look at the JFrog side. |
 | `npm error code E401` / `Incorrect or missing password` after the exchange | The token was not accepted by the registry, or the lockfile and the `.npmrc.oidc` registry do not match. | Whether `package-lock.json` or the script changed in the PR; whether the token expired during a long build. |
 
