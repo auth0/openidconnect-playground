@@ -11,7 +11,7 @@ Stack profile: `nextjs-app` (Next.js 16 App Router, React 19, TypeScript strict,
 
 ## Session start (automatic, every agent, every session)
 
-- **Work request** (build, change, fix, remove, redesign, upgrade, review, triage, CI failure, PR comments, QA): before anything else, read `ENTRY_POINT.md` and follow it exactly. Your first reply is its Q1 menu and nothing else: no repo reading, no planning, no edits. Mark the option that best matches the request as recommended.
+- **Work request** (build, change, fix, remove, redesign, upgrade, review, triage, CI failure, PR comments, QA): before anything else, read `ENTRY_POINT.md` and follow it. Match my request to one of its options yourself and say which, then continue that path; if it spans several options or is vague, say so and ask which path (never guess silently). No edits before the plan and design gates.
 - **Not a work request** (a question, an explanation, a code lookup): answer directly and read-only. If it turns into a change, switch to `ENTRY_POINT.md`.
 - Skip the gates only when I say so in words ("skip the gates", "do it directly"). Saying "Use ENTRY_POINT.md" still works but is not required.
 

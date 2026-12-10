@@ -4,7 +4,7 @@
 
 ## The session
 
-Just describe the work. The agent loads `AGENTS.md` and `CLAUDE.md` by itself, reads `ENTRY_POINT.md` for any work request and asks Q1. It then walks through ten phases and stops at a gate after each one, waiting for the human's explicit approval:
+Just describe the work. The agent loads `AGENTS.md` and `CLAUDE.md` by itself, reads `ENTRY_POINT.md` for any work request, matches your wording to one of its options and says which (it shows the menu only when the request is vague, and asks which path first when it spans several). It then walks through ten phases and stops at a gate after each one, waiting for the human's explicit approval:
 
 ```
 1 Requirement → 2 Plan → 3 Design → 4 Implementation → 5 QA → 6 CI → 7 Copilot review → 8 Final commit and push → 9 Final check → 10 Close

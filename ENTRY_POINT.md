@@ -1,17 +1,25 @@
 # ENTRY_POINT.md
 
-Interactive session, started automatically for every work request (`AGENTS.md`, Session start); no trigger phrase needed. **Your first reply asks Q1 and nothing else.** Do not read the repo, plan, or start work before I answer, even if my first message already describes the task: confirm it through the questions below.
+Interactive session, started automatically for every work request (`AGENTS.md`, Session start); no trigger phrase needed.
+
+**Route first.** Read my message in natural language and match it to a row of the table below. Do the preflight (read-only), then:
+
+- **One clear match:** say one line, `Reading this as: <row #, name>. Say a number to change it.`, then continue with that row's "Then" column: the Q2 questions I have not already answered, or its first phase. Do not ask Q1.
+- **Spans several rows** (for example a UI change plus a dependency security update): say so, list the rows, and recommend one change per session, one PR each, with the order. Ask which to start with, as options; add "both in one session" only when they are tightly coupled, and name the risk. Stop.
+- **No clear match, or too vague:** show the Q1 table and ask which row. Stop.
+- Never skip a gate because the match was automatic. Nothing is edited before "implementation" begins in phase 4 and its earlier gates pass; routing only chooses the path.
+- Do not re-ask what my message already answered (requirement source, areas, browser scope).
 
 How to ask: one question at a time, as numbered options with `AskUserQuestion`. If that tool is unavailable, print the numbered options as text, **end your turn**, and wait for my reply. Never answer your own question. Load only the files my answers point to.
 
 Where things are: skills `.agents/skills/<name>/SKILL.md`, roles `.agents/agents/<name>.md`, commands `.agents/commands/<name>.md`. If a skill or command is not registered (`.claude/` links missing), read the file directly and tell me once how to link it (`docs/README.md`).
 
-## Preflight (before Q1, silently)
+## Preflight (before routing, silently, read-only)
 
 1. `git branch --show-current`: if it is `master`, `production` or `development`, stop and ask me to create a feature branch. If it is the docs branch `chore/add-ai-engineering-docs` and the task is not about the docs, ask me for a new branch.
 2. `git status --short`: if the tree is dirty, tell me and ask whether to continue.
 
-## Q1. What do you want? (pick one)
+## Q1. What do you want? (the routing table; show it only when the request is unclear)
 
 | # | I want to | Then |
 | --- | --- | --- |
