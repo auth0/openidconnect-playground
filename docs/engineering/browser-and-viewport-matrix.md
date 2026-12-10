@@ -67,8 +67,8 @@ These three failures from the list above no longer reproduce in Chromium, Firefo
 Playwright cannot prove these. List the ones a change could affect in the PR and ask the human to run them (Safari desktop, and an iPhone with the dynamic toolbar):
 
 1. Mobile bar and menu card are readable over the page (solid fill, no blur needed), in both themes.
-2. Theme switch persists, over `http://localhost` and over an HTTPS preview URL (all app cookies use `secure: true`).
-3. The authorization redirect flow returns to the app and step 2 opens (`authCode` and `refresh` cookies, `sameSite: lax`).
+2. Theme switch persists, over `http://localhost` and over an HTTPS preview URL (the app's cookies are secure-only).
+3. The authorization redirect flow returns to the app and step 2 opens (the app's auth cookies).
 4. The 404 page height and the footer with the dynamic toolbar showing and hidden (`100vh` is used).
 5. Scroll lock while the mobile menu or the configuration modal is open, and rubber-band scrolling.
 6. Keyboard focus rings (Tab with Option enabled for links).

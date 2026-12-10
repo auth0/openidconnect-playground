@@ -31,7 +31,7 @@ Known problems in the layers (do not copy them, and do not fix them inside an un
 
 - The server reads the `preferred_theme` cookie in `app/layout.tsx` (default `light`; values `light` and `dark`, from `src/features/theme/theme.config.ts`) and renders `<body data-theme="...">`. The `html` element has no theme attribute.
 - Dark values are the `:root` defaults. Light overrides sit under `body[data-theme="light"]`. A new `--color_*` token must be defined in **both** blocks.
-- The switcher (`theme-switcher.component.tsx`, a checkbox labelled "Toggle Theme") calls the `setTheme` server action, which sets the cookie with `secure: true`. The theme is applied on the server, so there is no flash for returning users, and the cookie is never read on the client.
+- The switcher (`theme-switcher.component.tsx`, a checkbox labelled "Toggle Theme") calls the `setTheme` server action, which sets the cookie. The theme is applied on the server, so there is no flash for returning users, and the cookie is never read on the client.
 - Not handled: `prefers-color-scheme` (no "system" option) and `prefers-reduced-motion`.
 - Verified on `http://localhost` in Chromium, Firefox and Playwright's WebKit: the theme cookie persists across reload. Real Safari is not verified; it is on the manual list in the matrix.
 - Computed examples: dark `--color_bg_page` is `#111111`, light is `#ffffff`; `--color_bg_button_primary` is `#3f59e4` in both.

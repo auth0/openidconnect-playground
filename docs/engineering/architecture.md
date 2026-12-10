@@ -44,10 +44,10 @@ sequenceDiagram
   participant A as app/api
   participant P as OpenID provider
   B->>A: GET api/auth_data (on every page load)
-  A-->>B: redirect_uri, client id, state, code (only after a callback)
+  A-->>B: the data for the current step (the code only after a callback)
   Note over B,P: Step 1: browser is sent to the provider's authorization endpoint
   P-->>A: GET /api/callback?code=... (or ?error=...)
-  A-->>B: sets signed httpOnly cookies, redirects to /
+  A-->>B: sets signed cookies, redirects to /
   B->>A: GET api/auth_data (returns the code once, then step 2 opens)
   Note over B,A: Step 2: Exchange
   B->>A: POST api/code_to_token
@@ -62,8 +62,8 @@ sequenceDiagram
 ```
 
   - The configuration modal calls `GET api/discover?url=...` to read a discovery document, and server templates prefill endpoints and credentials.
-  - `api/fallback` sets the `refresh` cookie and redirects to `/`.
-  - The debugger state is kept in the browser's `localStorage` (`app-state`).
+  - `api/fallback` sets a cookie and redirects to `/`.
+  - The debugger state is kept in the browser.
   - These handlers are an ask-first zone (`CLAUDE.md`). Tests for each are in `tests/*.route.test.ts`.
 - **External services:** the configured OpenID provider (token, JWKS and discovery endpoints), OneTrust (`cdn.cookielaw.org`), Adobe Tags, Google Tag Manager, Vercel, and JFrog Artifactory (build-time installs only). Fonts: Inter and Roboto Mono through `next/font/google` (self-hosted at build time) and Aeonik from `src/libs/theme/fonts/`.
 - **Environments:**

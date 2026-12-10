@@ -77,4 +77,4 @@ Local runs use dummy values set inline, never real secrets (names only, in `.env
 - **Install on Vercel:** `vercel.json` runs `scripts/oidc-install.mjs` (Vercel OIDC to JFrog). Do not change it; see `fix-vercel-npm-e401`.
 - **Legacy, not imported by the TypeScript app:** `public/cookie-consent.js`. Do not edit or delete without asking.
 - **Next-generated block:** `next dev` may write its own agent-rules block into `AGENTS.md`. Never commit that block.
-- **Known gaps** (not enforced today): no lint, type check or build in CI, and lint already fails on 1 error in app code (`.eslintignore` is not read by the flat config); no CSP or security headers configured; no WebKit in E2E; `public/images/sm-share.png` (referenced by metadata) is missing. See `docs/engineering/quality-gates.md`.
+- **Known gaps** (not enforced today): no lint, type check or build in CI, and lint already fails on 1 error in app code (`.eslintignore` is not read by the flat config); no WebKit in E2E; `public/images/sm-share.png` (referenced by metadata) is missing. See `docs/engineering/quality-gates.md`.

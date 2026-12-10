@@ -66,8 +66,8 @@ Most CI failures come from organization security policies the agent has never re
 
 Known cases:
 
-- **Install fails locally with an Artifactory (JFrog) auth error** (for example E401): refresh the token with the `npm config set //a0us.jfrog.io/...:_authToken=$(ocm auth artifactory --format raw)` command in `CLAUDE.md` and retry. The token is never printed, committed or written into a project `.npmrc`.
-- **Vercel deploy fails in GitHub Actions at "Installing dependencies..." with npm E401:** use the `fix-vercel-npm-e401` skill (`.agents/skills/fix-vercel-npm-e401/`). It adds JFrog OIDC auth to the Vercel deploy workflows. Only when that exact error appears.
+- **Install fails locally with a registry auth error** (for example E401): refresh the registry token with the team's internal instructions (see `CLAUDE.md`) and retry. The token is never printed, committed or written into a project `.npmrc`.
+- **Vercel deploy fails in GitHub Actions at "Installing dependencies..." with npm E401:** use the `fix-vercel-npm-e401` skill (`.agents/skills/fix-vercel-npm-e401/`). It diagnoses the Vercel install step with the human. Only when that exact error appears.
 - **Semgrep report fails (code or dependency findings):** the agent asks for the failure log and for Copilot's review text on the PR when possible; if neither is available, it asks for screenshots of what Semgrep or Copilot left as comments. It uses the `fix-semgrep-findings` skill (`.agents/skills/fix-semgrep-findings/`): it lists every finding, fixes root causes, bumps vulnerable dependencies to a checked patched version, and never suppresses a finding to get green. Semgrep passing is part of the done check. If a screenshot is cut off, the agent asks for the raw report.
 
 ## Rules for agents

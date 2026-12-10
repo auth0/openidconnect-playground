@@ -16,7 +16,7 @@ DESCRIPTION GOES HERE. Try to describe both what is changing and why this is imp
 ## 🔮 Type of Change
 
 <!---
-Choose a level of change that this aligns with. Please use the following document to categorize: https://oktainc.atlassian.net/wiki/pages/viewpage.action?pageId=639630302
+Choose a level of change that this aligns with. Use your team's change-management guidelines to categorize.
 -->
 
 - [ ] Standard
@@ -38,7 +38,6 @@ Include at least one link to an explanation + requirements for this change, and 
 <!---
 Include any information about what documentation has been updated (or needs to be updated)
 as part of this change.
-Is your change involving RBAC? update the documentation here: https://oktainc.atlassian.net/wiki/pages/viewpage.action?pageId=706479516
 -->
 
 - [ ] I reflected this change in the (internal and/or user-facing) documentation by either adding or updating docs or removing obsolete documentation, or added an explanation for why no documentation update is needed.

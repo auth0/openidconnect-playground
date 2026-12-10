@@ -18,7 +18,7 @@
 | Accessibility and UX | the checklist in `ux-accessibility.md` (keyboard pass, focus, targets, contrast, names and states, reflow) | every control you touch passes; no automated axe check exists | No |
 | Performance | none configured | baseline to be measured | No |
 | Weight | none configured | baseline to be measured | No |
-| Security | org SCA scan on pushes to `master`; Semgrep (the GitHub check `semgrep-cloud-platform/scan` on every PR; not a workflow in this repo); no `npm audit` in CI | 0 high or critical findings; 0 secrets; no new third-party host | Partly (SCA on `master`; Semgrep to confirm) |
+| Security | org SCA scan on pushes to `master`; Semgrep (the GitHub check `semgrep-cloud-platform/scan` on every PR) | 0 high or critical findings; 0 secrets; no new third-party host | Partly (SCA on `master`; Semgrep to confirm) |
 | SEO | metadata in `app/layout.tsx` | present; the og image `public/images/sm-share.png` is missing today | No |
 | Docs | spec, ADR and docs updated in the same PR | yes | No |
 
